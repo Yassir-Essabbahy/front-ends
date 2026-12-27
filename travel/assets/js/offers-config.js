@@ -1,0 +1,207 @@
+/**
+ * Roam Atlas — Single Structured Outbound & Affiliate Offer Configuration
+ *
+ * Current state: ALL offers use direct, non-affiliate official URLs with zero tracking.
+ *
+ * How to activate affiliate monetization per offer later:
+ * 1. Set `affiliateUrl` to the approved partner tracking link (must start with https://).
+ * 2. Set `affiliateActive: true` on that offer.
+ * 3. Optionally set `partnerName` (e.g. "Booking.com") and `affiliateLabel`.
+ *
+ * Automatic compliance behavior handled by assets/js/app.js:
+ * - Rewrites the matching [data-offer-id] link href to `affiliateUrl`.
+ * - Applies rel="sponsored noopener noreferrer".
+ * - Renders an inline "Affiliate link" disclosure directly adjacent to each activated link.
+ * - Unhides the section-level affiliate disclosure notice above any section containing
+ *   at least one active affiliate link.
+ * - Leaves inactive offers on their direct official URL with rel="noopener noreferrer".
+ */
+window.ROAM_ATLAS_OFFERS = {
+  disclosure: {
+    inlineNote: "Affiliate link",
+    sectionNotice:
+      "Affiliate disclosure: We may earn a commission if you book through a marked link.",
+  },
+  rel: {
+    direct: "noopener noreferrer",
+    affiliate: "sponsored noopener noreferrer",
+  },
+  offers: {
+    "stay-el-fenn": {
+      category: "stay",
+      name: "El Fenn",
+      city: "Marrakech",
+      directUrl: "https://el-fenn.com/",
+      directLabel: "Visit El Fenn",
+      affiliateUrl: "",
+      affiliateLabel: "Check El Fenn availability",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "stay-riad-yasmine": {
+      category: "stay",
+      name: "Le Riad Yasmine",
+      city: "Marrakech",
+      directUrl: "https://www.riad-yasmine.com/",
+      directLabel: "Visit Le Riad Yasmine",
+      affiliateUrl: "",
+      affiliateLabel: "Check Le Riad Yasmine",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "stay-kasbah-bab-ourika": {
+      category: "stay",
+      name: "Kasbah Bab Ourika",
+      city: "High Atlas",
+      directUrl: "https://kasbahbabourika.com/",
+      directLabel: "Visit Kasbah Bab Ourika",
+      affiliateUrl: "",
+      affiliateLabel: "Check Kasbah Bab Ourika",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "stay-riad-fes": {
+      category: "stay",
+      name: "Riad Fes",
+      city: "Fes",
+      directUrl: "https://riadfes.com/",
+      directLabel: "Visit Riad Fes",
+      affiliateUrl: "",
+      affiliateLabel: "Check Riad Fes availability",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "stay-lina-ryad": {
+      category: "stay",
+      name: "Lina Ryad & Spa",
+      city: "Chefchaouen",
+      directUrl: "https://linaryad.com/",
+      directLabel: "Visit Lina Ryad & Spa",
+      affiliateUrl: "",
+      affiliateLabel: "Check Lina Ryad & Spa",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "stay-heure-bleue": {
+      category: "stay",
+      name: "Heure Bleue Palais",
+      city: "Essaouira",
+      directUrl: "https://www.heure-bleue.com/",
+      directLabel: "Visit Heure Bleue Palais",
+      affiliateUrl: "",
+      affiliateLabel: "Check Heure Bleue Palais",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "exp-jardin-majorelle": {
+      category: "experience",
+      name: "Jardin Majorelle",
+      city: "Marrakech",
+      directUrl: "https://www.jardinmajorelle.com/en/",
+      directLabel: "Official timed tickets",
+      affiliateUrl: "",
+      affiliateLabel: "Reserve garden entry",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "exp-musee-ysl": {
+      category: "experience",
+      name: "Musée Yves Saint Laurent Marrakech",
+      city: "Marrakech",
+      directUrl: "https://www.museeyslmarrakech.com/en/",
+      directLabel: "Museum visitor info",
+      affiliateUrl: "",
+      affiliateLabel: "Book museum entry",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "exp-fes-medina": {
+      category: "experience",
+      name: "Fes el-Bali Historic Quarter",
+      city: "Fes",
+      directUrl: "https://www.visitmorocco.com/en/travel/fez",
+      directLabel: "Official Fes guide",
+      affiliateUrl: "",
+      affiliateLabel: "Book licensed medina walk",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "exp-erg-chebbi": {
+      category: "experience",
+      name: "Erg Chebbi & Merzouga Dunes",
+      city: "Merzouga",
+      directUrl: "https://www.visitmorocco.com/en/travel/errachidia-midelt-merzouga",
+      directLabel: "Official Merzouga guide",
+      affiliateUrl: "",
+      affiliateLabel: "Browse licensed desert camps",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "exp-essaouira-medina": {
+      category: "experience",
+      name: "Essaouira Ramparts & Harbor",
+      city: "Essaouira",
+      directUrl: "https://www.visitmorocco.com/en/travel/essaouira-mogador",
+      directLabel: "Official Essaouira guide",
+      affiliateUrl: "",
+      affiliateLabel: "Browse coastal walks",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "exp-chefchaouen-medina": {
+      category: "experience",
+      name: "Chefchaouen Rif Medina",
+      city: "Chefchaouen",
+      directUrl: "https://www.visitmorocco.com/en/travel/chefchaouen",
+      directLabel: "Official Chefchaouen guide",
+      affiliateUrl: "",
+      affiliateLabel: "Browse Rif Valley walks",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "resource-oncf": {
+      category: "transport",
+      name: "ONCF Moroccan Railways",
+      city: "National",
+      directUrl: "https://www.oncf-voyages.ma/",
+      directLabel: "ONCF rail timetables",
+      affiliateUrl: "",
+      affiliateLabel: "Book Morocco rail",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "resource-ctm": {
+      category: "transport",
+      name: "CTM Intercity Coach",
+      city: "National",
+      directUrl: "https://ctm.ma/",
+      directLabel: "CTM bus schedules",
+      affiliateUrl: "",
+      affiliateLabel: "Book CTM coach",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "resource-supratours": {
+      category: "transport",
+      name: "Supratours Coach Network",
+      city: "National",
+      directUrl: "https://www.supratours.ma/",
+      directLabel: "Supratours routes",
+      affiliateUrl: "",
+      affiliateLabel: "Book Supratours",
+      affiliateActive: false,
+      partnerName: "",
+    },
+    "resource-visit-morocco": {
+      category: "resource",
+      name: "Moroccan National Tourist Office",
+      city: "National",
+      directUrl: "https://www.visitmorocco.com/en",
+      directLabel: "Visit Morocco portal",
+      affiliateUrl: "",
+      affiliateLabel: "",
+      affiliateActive: false,
+      partnerName: "",
+    },
+  },
+};

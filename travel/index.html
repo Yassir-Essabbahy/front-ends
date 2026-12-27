@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morocco travel guide — Roam Atlas</title>
+<meta name="description" content="Explore Morocco with six destination guides, three flexible itineraries, and direct links to riads, experiences and transport.">
+<meta property="og:image" content="https://roam-atlas-morocco.vercel.app/assets/images/sahara.webp">
+<link rel="icon" href="sun.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/guide.css">
+<script defer src="assets/js/offers-config.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.6"/></symbol>
+</defs></svg>
+<a class="skip" href="#places">Skip to destinations</a>
+<main>
+<section id="home">
+<img id="scene" fetchpriority="high" srcset="assets/images/sahara-small.webp 900w, assets/images/sahara.webp 2400w" sizes="100vw" src="assets/images/sahara.webp" alt="Camels crossing the orange dunes of Erg Chebbi">
+<header class="wrap">
+<a class="logo" href="#home"><img src="sun.svg" alt="">Roam Atlas</a>
+<nav id="nav"><a href="#places">Destinations</a><a href="#routes">Itineraries</a><a href="#stays">Where to stay</a><a href="#tips">Travel tips</a></nav>
+<button class="saved"><svg><use href="#mark"/></svg>Saved <span id="total"></span></button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+</header>
+<div class="wrap hero">
+<div class="kicker">North Africa &nbsp; / &nbsp; Travel guide</div>
+<h1>Morocco</h1>
+<p>From the blue lanes of Chefchaouen to the dunes of the Sahara. Find your own route through Morocco.</p>
+<a class="cta" href="#places">Explore destinations <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="wrap bottom">
+<span class="location" aria-live="polite"><svg><use href="#pin"/></svg><span id="caption">Erg Chebbi, Merzouga</span></span>
+<div class="controls"><span id="index">01</span><i></i>04
+<button class="circle prev" aria-label="Previous photograph"><svg><use href="#arrow"/></svg></button>
+<button class="circle next" aria-label="Next photograph"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<section class="wrap section" id="places">
+<div class="heading"><h2>Where to go</h2><div class="controls"><button class="circle prev" aria-label="Previous destinations"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="More destinations"><svg><use href="#arrow"/></svg></button></div></div>
+<div id="cards"></div>
+</section>
+<section id="routes"><div class="wrap section">
+<h2>Plan your route</h2>
+<div class="choices" role="group" aria-label="Trip length"></div>
+<div class="route"><img id="routeImage" loading="lazy" alt=""><div id="days" aria-live="polite"></div></div>
+</div></section>
+<section class="wrap section" id="stays"><h2>Where to stay</h2><p>Choose a base, then check rooms and current rates with the property.</p><div id="hotels"></div></section>
+<section class="wrap section" id="tips"><h2>Travel tips</h2>
+<details open><summary>How should I connect the stops?</summary><p>Start with train schedules between Marrakech and Fes. For Chefchaouen and Essaouira, compare coach departures and check which station serves your route. Leave space between separate tickets.</p><div class="links" id="transport"></div></details>
+<details><summary>What should I ask before a desert trip?</summary><p>Ask where the transfer starts, how long you’ll spend on the road, and whether meals, bedding and a return ride are included. Ask for an alternative to riding a camel if you prefer to walk or take a vehicle.</p></details>
+<details><summary>How do I find my riad in the medina?</summary><p>Save the entrance on an offline map. Ask your host for the nearest gate reachable by taxi and a photo of the door. Street addresses alone can be hard to follow inside the old city.</p></details>
+<details><summary>Where can I find more regional guides?</summary><p>Browse the national tourism office’s destination guides for nearby towns and seasonal ideas.</p><div class="links" id="tourism"></div></details>
+</section></main>
+<footer><div class="wrap"><a class="logo" href="#home"><img src="sun.svg" alt="">Roam Atlas</a><a href="#home">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close">×</button></form><div id="panel"></div></dialog>
+</body></html>

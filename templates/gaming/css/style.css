@@ -1605,3 +1605,14 @@ input[type="range"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the runner and relay path clear below the title on phones. */
+@media (max-width: 560px) {
+  .stage-title-layer { padding-top: 1.5rem; justify-content: space-between; min-height: max(640px, 89svh); }
+  .hero-identity { display: contents; }
+  .stage-title-layer { gap: 0; }
+  .stage-title-layer .stage-actions { margin-top: auto; padding-top: 11rem; }
+  .stage-footer-bar { margin-top: 1rem; }
+  .control-legend { display:none; }
+  .hero-stage:not(.is-playing) .stage-scrim { background:linear-gradient(#07111fde, #07111f70 40%,transparent 58%,#07111fd4 86%); }
+}

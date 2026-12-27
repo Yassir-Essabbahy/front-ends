@@ -1016,18 +1016,20 @@
     lastTriggerBeforePlay = triggerEl || document.activeElement;
     const stage = $("#stage");
     stage.classList.add("is-playing");
+    $(".stage-title-layer").inert = true;
     if (isTouchDevice) {
       stage.classList.add("show-touch");
       $("#hud-touch-btn").setAttribute("aria-pressed", "true");
     }
     engine.startPlay();
-    $("#hud-exit-btn").focus();
+    $("#frostline-canvas").focus({ preventScroll: true });
   }
 
   function exitPlayMode() {
     if (!engine) return;
     const stage = $("#stage");
     stage.classList.remove("is-playing");
+    $(".stage-title-layer").inert = false;
     engine.exitToTitle();
     if (lastTriggerBeforePlay && typeof lastTriggerBeforePlay.focus === "function") {
       lastTriggerBeforePlay.focus();
@@ -1041,6 +1043,7 @@
     const stage = $("#stage");
     if (isDemo && stage && stage.classList.contains("is-playing")) {
       stage.classList.remove("is-playing");
+      $(".stage-title-layer").inert = false;
       if (lastTriggerBeforePlay && typeof lastTriggerBeforePlay.focus === "function") {
         lastTriggerBeforePlay.focus();
       } else {
@@ -1107,6 +1110,12 @@
     // Mobile nav toggle
     const menuToggle = $("#menu-toggle");
     const navLinks = $("#nav-links");
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+      event.preventDefault();
+      menuToggle.click();
+      menuToggle.focus();
+    });
     menuToggle.addEventListener("click", () => {
       const open = navLinks.classList.toggle("is-open");
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");

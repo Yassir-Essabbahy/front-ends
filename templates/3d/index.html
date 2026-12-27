@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maren Solberg — Industrial 3D &amp; Surface Design</title>
+  <meta name="description" content="Industrial 3D and look-development exhibition portfolio featuring Kestrel-04 Acoustic Monolith, Vesper-02 Optical Rangefinder, and Silo-09 Ceramic Vessel rendered in Blender Cycles.">
+  <link rel="stylesheet" href="fonts/familjen-grotesk/font.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#exhibition">Skip to exhibition</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#exhibition">
+        <span class="brand-name" data-bind="persona.name">Maren Solberg</span>
+        <span class="brand-role" data-bind="persona.shortRole">Industrial 3D</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#exhibition">Exhibition</a></li>
+          <li><a href="#materials">Materials</a></li>
+          <li><a href="#vesper">Archive</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a class="nav-cv" href="cv.html">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" id="menu-toggle">
+        Menu
+      </button>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" data-open="false" hidden>
+      <ul>
+        <li><a href="#exhibition">Exhibition</a></li>
+        <li><a href="#materials">Materials</a></li>
+        <li><a href="#vesper">Archive</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="cv.html">Curriculum Vitae</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="exhibition">
+    <!-- SECTION 1: Opening Exhibition Room (Hero Vermilion Sculpture & Synchronized 4-Pass Turntable) -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-placard">
+          <div class="hero-copy">
+            <h1 id="hero-title" data-bind="persona.headline">Industrial 3D &amp; Surface Design</h1>
+            <p class="hero-intro" data-bind="persona.intro">
+              I modeled, shaded and lit these three objects in Blender. Rotate the speaker to see how the light follows each bevel, then switch to wireframe to inspect the mesh.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#kestrel-breakdown">Inspect Kestrel-04</a>
+              <a class="btn-secondary" href="cv.html">Curriculum Vitae</a>
+            </div>
+          </div>
+
+          <div class="hero-wall-label">
+            <p class="wall-label-title" data-bind="heroPiece.title">Kestrel-04 Acoustic Monolith</p>
+            <p class="wall-label-meta" id="hero-wall-meta">
+              <span data-bind="heroPiece.subtitle">Desktop speaker concept with a brass volume dial</span> · <span class="tabular" data-bind="heroPiece.year">2026</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="stage-column">
+          <div
+            class="turntable-viewport"
+            id="kestrel-stage"
+            tabindex="0"
+            role="group"
+            aria-roledescription="interactive 3D turntable"
+            aria-label="Kestrel-04 Acoustic Monolith 360-degree turntable. Drag horizontally or use Left and Right arrow keys to rotate."
+          >
+            <img
+              id="kestrel-image"
+              src="assets/kestrel/hero-beauty.webp"
+              width="1600"
+              height="1066"
+              fetchpriority="high"
+              decoding="async"
+              alt="Kestrel-04 Acoustic Monolith: sculptural saturated vermilion cast-aluminum acoustic unit with parabolic front horn, 36 dark diffuser vanes, brushed titanium phase plug, and top knurled brass rotary dial resting on a warm honed limestone plinth."
+            >
+            <div class="stage-hud-top">
+              <span class="stage-readout tabular" id="kestrel-readout" aria-live="polite">000° · Beauty</span>
+              <button class="stage-expand" type="button" id="kestrel-expand" aria-label="Expand Kestrel-04 current view in full-size plate viewer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                Expand plate
+              </button>
+            </div>
+            <span class="stage-drag-hint" aria-hidden="true">Drag to rotate · 360°</span>
+          </div>
+
+          <div class="turntable-bar" role="region" aria-label="Kestrel-04 render pass and rotation controls">
+            <div class="pass-group" role="group" aria-label="Render pass selector" id="kestrel-pass-group">
+              <button class="pass-btn" type="button" data-pass="beauty" aria-pressed="true">
+                <span class="pass-swatch" style="background:#C62B14" aria-hidden="true"></span>Beauty
+              </button>
+              <button class="pass-btn" type="button" data-pass="material" aria-pressed="false">
+                <span class="pass-swatch" style="background:#3C3936" aria-hidden="true"></span>Material
+              </button>
+              <button class="pass-btn" type="button" data-pass="clay" aria-pressed="false">
+                <span class="pass-swatch" style="background:#CFC8BC" aria-hidden="true"></span>Clay
+              </button>
+              <button class="pass-btn" type="button" data-pass="wire" aria-pressed="false">
+                <span class="pass-swatch" style="background:#262320" aria-hidden="true"></span>Wireframe
+              </button>
+            </div>
+
+            <div class="orbit-controls">
+              <button class="spin-btn" type="button" id="kestrel-spin" aria-pressed="false" aria-label="Start turntable rotation">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span id="kestrel-spin-label">Spin</span>
+              </button>
+              <label class="sr-only" for="kestrel-angle">Turntable rotation angle in degrees</label>
+              <input
+                class="orbit-slider"
+                id="kestrel-angle"
+                type="range"
+                min="0"
+                max="23"
+                step="1"
+                value="0"
+                aria-valuetext="0 degrees"
+              >
+            </div>
+          </div>
+
+          <p class="pass-caption" id="kestrel-pass-summary">
+            Final Cycles PBR render under three-point architectural daylight on honed warm limestone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Kestrel-04 Production Breakdown & True Blender Telemetry -->
+    <section class="exhibition-section" id="kestrel-breakdown" aria-labelledby="breakdown-heading">
+      <div class="wrap breakdown-grid">
+        <div>
+          <h2 class="section-heading" id="breakdown-heading">Kestrel-04 Acoustic Monolith</h2>
+          <p class="section-lead" data-bind="heroPiece.narrative">
+            Conceived as a single cast-aluminum sculptural volume, Kestrel-04 transitions seamlessly from a circular parabolic acoustic horn into a canted superelliptical shell. The saturated vermilion clearcoat carries subtle micro-peel roughness so softbox highlights roll gently across the chamfered lip, contrasting with bead-blasted basalt aluminum, brushed Grade-5 titanium, and a 72-flute knurled brass attenuator.
+          </p>
+          <ul class="decision-list" id="kestrel-decisions">
+            <li>
+              <h3>Concentric horn-to-shell topology</h3>
+              <p>Lofted around the acoustic axis with 64 radial divisions so loop flow holds tension cleanly across the circular throat and superelliptical outer wall without pinching.</p>
+            </li>
+            <li>
+              <h3>Real modeled mechanical micro-detail</h3>
+              <p>All 36 curved diffuser vanes, 72 rotary dial knurling flutes, 15 rear heatsink fins, and 6 flush-angled horn fasteners are true geometry rather than normal-map shortcuts.</p>
+            </li>
+            <li>
+              <h3>Dual-layer satin-gloss vermilion lacquer</h3>
+              <p>Principled BSDF base paired with 0.65 clearcoat weight and high-frequency procedural micro-bump to replicate kiln-cured industrial lacquer under AgX tone mapping.</p>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="spec-sheet" aria-labelledby="kestrel-specs-title">
+          <h3 class="spec-sheet-title" id="kestrel-specs-title">Measured Production Specifications</h3>
+          <dl class="spec-dl" id="kestrel-specs">
+            <div class="spec-row"><dt>Triangles (Evaluated)</dt><dd>31,210</dd></div>
+            <div class="spec-row"><dt>Polygons / Quad Ratio</dt><dd>15,061 · 99.7% quads</dd></div>
+            <div class="spec-row"><dt>Modeled Sub-Assemblies</dt><dd>53 separate meshes</dd></div>
+            <div class="spec-row"><dt>DCC &amp; Renderer</dt><dd>Blender 4.5.12 LTS · Cycles OPTIX</dd></div>
+            <div class="spec-row"><dt>Camera &amp; Framing</dt><dd>75 mm · f/8.0 · AgX Punchy</dd></div>
+            <div class="spec-row"><dt>Turntable Capture</dt><dd>24 angles (15° step) × 4 passes</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Kestrel-04 Macro Surface & Mechanical Detail Plates -->
+    <section class="exhibition-section" id="kestrel-details" aria-labelledby="details-heading">
+      <div class="wrap">
+        <div class="plates-header">
+          <div>
+            <h2 class="section-heading" id="details-heading">Surface Continuity at Macro Distance</h2>
+            <p class="section-lead">Close-range 92 mm and 100 mm optical plates verifying knurled brass edges, smoked glass transmission, and waveguide vane seating.</p>
+          </div>
+        </div>
+
+        <div class="macro-grid" id="kestrel-macro-grid">
+          <figure class="plate-figure">
+            <div class="plate-frame">
+              <img
+                src="assets/kestrel/detail-dial.webp"
+                width="1280"
+                height="854"
+                loading="lazy"
+                decoding="async"
+                alt="Macro Blender Cycles render of the Kestrel-04 top control deck showing the knurled brass rotary dial with vermilion index inlay, three titanium micro-switches, and copper coils visible through smoked glass."
+              >
+              <button class="plate-zoom-btn" type="button" data-lightbox-index="1">Expand plate</button>
+            </div>
+            <figcaption class="plate-caption">
+              <h3>Knurled C360 Brass Attenuator &amp; Smoked Viewport</h3>
+              <p>100 mm macro plate inspecting the 72-flute turned brass crown, inlaid vermilion index bar, tactile titanium micro-switches, and copper inductor ribs beneath smoked optical glass.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate-figure">
+            <div class="plate-frame">
+              <img
+                src="assets/kestrel/detail-horn.webp"
+                width="1280"
+                height="854"
+                loading="lazy"
+                decoding="async"
+                alt="Close-up Blender Cycles render of the Kestrel-04 parabolic vermilion acoustic horn, 36 radial dark diffuser vanes, brushed titanium phase-plug bullet dome, and flush hex fasteners."
+              >
+              <button class="plate-zoom-btn" type="button" data-lightbox-index="2">Expand plate</button>
+            </div>
+            <figcaption class="plate-caption">
+              <h3>Parabolic Waveguide &amp; Phase-Plug Assembly</h3>
+              <p>92 mm close-up into the vermilion acoustic throat: 36 twisted basalt diffuser vanes, turned Grade-5 titanium phase-plug dome with anisotropic reflections, and flush-seated bezel bolts.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Material & Look-Dev Calibration Board -->
+    <section class="exhibition-section" id="materials" aria-labelledby="materials-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="materials-heading" data-bind="materialsBoard.title">Physically Based Material Calibration</h2>
+        <p class="section-lead" data-bind="materialsBoard.intro">
+          Before lighting Kestrel-04 on its exhibition plinth, all four primary surface shaders are validated side by side on concave milled test pucks under identical studio softboxes.
+        </p>
+
+        <div class="material-stage">
+          <div class="pbr-board-frame">
+            <img
+              src="assets/kestrel/pbr-sheet.webp"
+              width="1400"
+              height="640"
+              loading="lazy"
+              decoding="async"
+              alt="Blender Cycles studio render of four concave beveled industrial material sample pucks resting on warm stone: saturated vermilion lacquer, brushed titanium, machined brass, and bead-blasted dark basalt aluminum."
+            >
+            <div class="pbr-markers" role="group" aria-label="Select a material swatch on the calibration board">
+              <button class="pbr-hotspot" type="button" data-swatch="vermilion" aria-pressed="true" aria-label="Inspect Vermilion Cast Lacquer shader"></button>
+              <button class="pbr-hotspot" type="button" data-swatch="titanium" aria-pressed="false" aria-label="Inspect Brushed Grade-5 Titanium shader"></button>
+              <button class="pbr-hotspot" type="button" data-swatch="brass" aria-pressed="false" aria-label="Inspect Knurled C360 Brass shader"></button>
+              <button class="pbr-hotspot" type="button" data-swatch="basalt" aria-pressed="false" aria-label="Inspect Basalt Bead-Blasted Aluminum shader"></button>
+            </div>
+          </div>
+
+          <div class="swatch-selector">
+            <div class="swatch-tabs" id="swatch-tabs" role="group" aria-label="Primary Kestrel-04 shaders">
+              <button class="swatch-tab" type="button" data-swatch="vermilion" aria-pressed="true">
+                <span class="swatch-tab-left">
+                  <span class="swatch-chip" style="background:#D12910" aria-hidden="true"></span>
+                  <span>
+                    <span class="swatch-tab-name">Vermilion Cast Lacquer</span>
+                    <span class="swatch-tab-role">Monocoque acoustic shell</span>
+                  </span>
+                </span>
+              </button>
+              <button class="swatch-tab" type="button" data-swatch="titanium" aria-pressed="false">
+                <span class="swatch-tab-left">
+                  <span class="swatch-chip" style="background:#A8A39B" aria-hidden="true"></span>
+                  <span>
+                    <span class="swatch-tab-name">Brushed Grade-5 Titanium</span>
+                    <span class="swatch-tab-role">Phase plug, fasteners &amp; collar trim</span>
+                  </span>
+                </span>
+              </button>
+              <button class="swatch-tab" type="button" data-swatch="brass" aria-pressed="false">
+                <span class="swatch-tab-left">
+                  <span class="swatch-chip" style="background:#C7974B" aria-hidden="true"></span>
+                  <span>
+                    <span class="swatch-tab-name">Knurled C360 Brass</span>
+                    <span class="swatch-tab-role">Rotary attenuator, terminals &amp; feet</span>
+                  </span>
+                </span>
+              </button>
+              <button class="swatch-tab" type="button" data-swatch="basalt" aria-pressed="false">
+                <span class="swatch-tab-left">
+                  <span class="swatch-chip" style="background:#242220" aria-hidden="true"></span>
+                  <span>
+                    <span class="swatch-tab-name">Basalt Bead-Blasted Aluminum</span>
+                    <span class="swatch-tab-role">Base chassis, control deck &amp; heatsink</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="swatch-inspector" id="swatch-inspector" aria-live="polite">
+              <h3 id="swatch-name">Vermilion Cast Lacquer</h3>
+              <p class="swatch-inspector-note" id="swatch-note">
+                Tuned under AgX Punchy so specular roll-off keeps deep vermilion saturation instead of bleaching to orange.
+              </p>
+              <dl class="spec-dl" id="swatch-metrics">
+                <div class="spec-row"><dt>Linear Base RGB</dt><dd>0.64, 0.022, 0.005</dd></div>
+                <div class="spec-row"><dt>Metallic / Roughness</dt><dd>0.05 · 0.24–0.32</dd></div>
+                <div class="spec-row"><dt>Coat Weight / Roughness</dt><dd>0.65 · 0.14 (IOR 1.52)</dd></div>
+                <div class="spec-row"><dt>Surface Micro-Detail</dt><dd>340× procedural orange-peel bump</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Change of Scale & Lighting — Vesper-02 Optical Rangefinder Alcove -->
+    <section class="alcove" id="vesper" aria-labelledby="vesper-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="vesper-heading" data-bind="secondaryPieces.vesper.title">Vesper-02 Optical Rangefinder</h2>
+        <p class="section-lead" data-bind="secondaryPieces.vesper.summary">
+          Shifting from monumental acoustic hardware to pocket-scale optics, Vesper-02 pairs raw brushed magnesium top and bottom plates with matte vulcanite elastomer grip, a 9-blade recessed mechanical iris, anti-reflective coated lens optics, and a single vermilion anodized shutter collar.
+        </p>
+
+        <div class="vesper-layout">
+          <div class="vesper-viewer-col">
+            <div class="compare-stage" id="vesper-stage">
+              <div class="compare-base">
+                <img
+                  id="vesper-base-img"
+                  src="assets/vesper/beauty.webp"
+                  width="1400"
+                  height="933"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Vesper-02 optical rangefinder beauty render on dark basalt stone showing brushed magnesium plates, vulcanite wrap, coated glass lens barrel, and vermilion shutter collar."
+                >
+              </div>
+              <div class="compare-overlay-wrap" id="vesper-wipe-wrap" hidden>
+                <img
+                  id="vesper-overlay-img"
+                  src="assets/vesper/wire.webp"
+                  width="1400"
+                  height="933"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Vesper-02 wireframe topology pass overlaid for split comparison."
+                >
+              </div>
+              <div class="compare-divider" id="vesper-divider" hidden aria-hidden="true">
+                <span class="compare-handle">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+                </span>
+              </div>
+              <label class="sr-only" for="vesper-wipe-range">Split comparison position between Beauty and Wireframe</label>
+              <input
+                class="compare-range"
+                id="vesper-wipe-range"
+                type="range"
+                min="5"
+                max="95"
+                value="50"
+                hidden
+              >
+              <div class="compare-badges" id="vesper-badges" hidden aria-hidden="true">
+                <span class="compare-tag" id="vesper-left-tag">Wireframe</span>
+                <span class="compare-tag">Beauty</span>
+              </div>
+            </div>
+
+            <div class="alcove-controls" role="region" aria-label="Vesper-02 view pass and split comparison controls">
+              <div class="pass-group" id="vesper-pass-group" role="group" aria-label="Vesper-02 render passes">
+                <button class="alcove-pass-btn" type="button" data-vesper-pass="beauty" aria-pressed="true">Beauty</button>
+                <button class="alcove-pass-btn" type="button" data-vesper-pass="material" aria-pressed="false">Material</button>
+                <button class="alcove-pass-btn" type="button" data-vesper-pass="clay" aria-pressed="false">Clay</button>
+                <button class="alcove-pass-btn" type="button" data-vesper-pass="wire" aria-pressed="false">Wireframe</button>
+              </div>
+              <button class="alcove-wipe-toggle" type="button" id="vesper-wipe-toggle" aria-pressed="false">
+                Split wipe: Wire / Beauty
+              </button>
+            </div>
+          </div>
+
+          <div class="vesper-side">
+            <figure class="vesper-macro">
+              <div class="plate-frame">
+                <img
+                  src="assets/vesper/macro.webp"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Macro Blender Cycles render of the Vesper-02 lens barrel, coated emerald-tinted optical front glass, knurled black focus ring, and vermilion shutter release collar."
+                >
+                <button class="plate-zoom-btn" type="button" data-lightbox-index="3">Expand plate</button>
+              </div>
+              <figcaption>90 mm optical macro: anti-reflective IOR 1.62 glass coating, 60-flute focus knurling, and recessed 9-blade iris diaphragm.</figcaption>
+            </figure>
+
+            <div class="alcove-specs">
+              <dl class="spec-dl" id="vesper-specs">
+                <div class="spec-row"><dt>Triangles (Evaluated)</dt><dd>11,302</dd></div>
+                <div class="spec-row"><dt>Polygons / Quad Ratio</dt><dd>5,233 · 98.9% quads</dd></div>
+                <div class="spec-row"><dt>Modeled Parts</dt><dd>28 optical &amp; chassis meshes</dd></div>
+                <div class="spec-row"><dt>Optics Shader</dt><dd>IOR 1.62 glass · emerald AR coat</dd></div>
+                <div class="spec-row"><dt>Camera &amp; Lighting</dt><dd>65 mm · f/6.3 · Dark basalt alcove</dd></div>
+              </dl>
+            </div>
+
+            <ul class="alcove-notes" id="vesper-decisions">
+              <li>Constructed the stadium-profile body from uniform arc-and-flat perimeter divisions so edge bevels stay identical along straight walls and semicircular ends.</li>
+              <li>Modeled 9 overlapping matte aperture iris blades physically behind the curved glass element so off-axis reflections reveal genuine optical depth.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Study III — Silo-09 Ceramic Acoustic Vessel -->
+    <section class="exhibition-section" id="silo" aria-labelledby="silo-heading">
+      <div class="wrap silo-grid">
+        <div>
+          <h2 class="section-heading" id="silo-heading" data-bind="secondaryPieces.silo.title">Silo-09 Ceramic Acoustic Vessel</h2>
+          <p class="section-lead" data-bind="secondaryPieces.silo.summary">
+            An exhibition material contrast to machined aluminum: a slip-cast fluted unglazed stoneware resonator cut on an architectural bias and encircled by a tilted solid brass tuning collar.
+          </p>
+
+          <div class="spec-sheet" style="margin-top: 24px;">
+            <dl class="spec-dl" id="silo-specs">
+              <div class="spec-row"><dt>Triangles (Evaluated)</dt><dd>14,208</dd></div>
+              <div class="spec-row"><dt>Polygons / Quad Ratio</dt><dd>7,104 · 100.0% quads</dd></div>
+              <div class="spec-row"><dt>Flute Topology</dt><dd>96 radial loops (4 quads per flute)</dd></div>
+              <div class="spec-row"><dt>Surface Shaders</dt><dd>Voronoi raw stoneware + turned brass</dd></div>
+              <div class="spec-row"><dt>Camera &amp; Lighting</dt><dd>68 mm · f/8.0 · Warm stone cyc</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="silo-media">
+          <div class="silo-frame plate-frame">
+            <img
+              id="silo-image"
+              src="assets/silo/beauty.webp"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="Silo-09 fluted unglazed warm stoneware ceramic vessel with diagonally sliced acoustic mouth and tilted solid brass waist collar on warm stone."
+            >
+            <button class="plate-zoom-btn" type="button" id="silo-expand">Expand plate</button>
+          </div>
+          <div class="silo-controls">
+            <div class="pass-group" id="silo-pass-group" role="group" aria-label="Silo-09 render pass selector">
+              <button class="pass-btn" type="button" data-silo-pass="beauty" aria-pressed="true">Beauty</button>
+              <button class="pass-btn" type="button" data-silo-pass="clay" aria-pressed="false">Clay</button>
+              <button class="pass-btn" type="button" data-silo-pass="wire" aria-pressed="false">Wireframe</button>
+            </div>
+            <span class="wall-label-meta tabular" id="silo-status">Beauty Pass · 2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Production Pipeline & Tooling Decisions -->
+    <section class="exhibition-section" id="pipeline" aria-labelledby="pipeline-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="pipeline-heading" data-bind="pipeline.title">Production Pipeline &amp; Studio Decisions</h2>
+        <p class="section-lead" data-bind="pipeline.intro">
+          Every scene in this exhibition is authored procedurally and modeled cleanly in Blender 4.5.12 LTS, prioritizing inspectable topology and fast-loading static beauty plates ahead of live viewports.
+        </p>
+
+        <div class="pipeline-stages" id="pipeline-stages">
+          <article class="pipeline-step">
+            <h3>Proportion &amp; Silhouette Blockout</h3>
+            <p>Establish primary massing against physical studio scale (millimeters) and a fixed telephoto lens (65–85 mm) before adding secondary hardware.</p>
+          </article>
+          <article class="pipeline-step">
+            <h3>Clean Quad &amp; Bevel-Weight Modeling</h3>
+            <p>Use predominantly quad topology with non-destructive angle-limited bevels and subdivision level 1 so wireframe passes stay legible and production-ready.</p>
+          </article>
+          <article class="pipeline-step">
+            <h3>Physically Based Look-Dev</h3>
+            <p>Author procedural micro-textures (powder-coat orange peel, radial lathe anisotropy, vulcanite grain) verified on 18% grey and mirror-chrome calibration spheres.</p>
+          </article>
+          <article class="pipeline-step">
+            <h3>Lighting, Turntable &amp; Pass Delivery</h3>
+            <p>Render curved infinity cycloramas with AgX Punchy color management across synchronized Beauty, Material, Clay, and Wireframe passes optimized to WebP.</p>
+          </article>
+        </div>
+
+        <div class="stack-ledger">
+          <h3>Verified Software &amp; Delivery Stack</h3>
+          <dl class="spec-dl stack-grid" id="pipeline-stack">
+            <div class="spec-row"><dt>Primary 3D &amp; Modeling</dt><dd>Blender 4.5 LTS · BMesh &amp; Sub-D Hard-Surface</dd></div>
+            <div class="spec-row"><dt>Rendering &amp; Color</dt><dd>Cycles OPTIX · OpenImageDenoise · AgX</dd></div>
+            <div class="spec-row"><dt>Look-Dev &amp; Shading</dt><dd>Principled BSDF · Chrome/Grey Calibration</dd></div>
+            <div class="spec-row"><dt>Web &amp; Turntable Delivery</dt><dd>Static Priority Plates · 24-Angle WebP Orbit</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Practice, Printable CV & Working Contact -->
+    <section class="exhibition-section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="section-heading" id="contact-heading">Commissions, Roles &amp; Studio Contact</h2>
+          <p class="section-lead" data-bind="persona.bio">
+            Trained in industrial form development and studio photography, Maren builds clean subdivision and bevel-weighted 3D assets for hardware teams, acoustic makers, and architectural exhibitions. Her pipeline prioritizes quad-dominant geometry, physically measured shader calibration, and lighting rigs that hold up from wide gallery framing down to machined fasteners.
+          </p>
+
+          <div class="direct-contact-block">
+            <p class="wall-label-meta">
+              <strong data-bind="persona.location">Aarhus, Denmark</strong> — <span data-bind="persona.availability">Available for product visualization &amp; look-dev commissions</span>
+            </p>
+            <div class="email-line">
+              <a class="email-link" id="direct-email-link" href="mailto:maren.solberg@example.com">maren.solberg@example.com</a>
+              <button class="btn-secondary" type="button" id="copy-email-btn">Copy email</button>
+              <a class="btn-secondary" href="cv.html">Open printable CV</a>
+            </div>
+            <div class="copy-status" id="copy-email-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="brief-composer">
+          <h3>Prepare a Project Inquiry</h3>
+          <p class="brief-helper">Opens a pre-addressed email in your mail client or copies the structured summary to your clipboard. Works completely offline.</p>
+          <form class="form-grid" id="inquiry-form" novalidate>
+            <div class="field">
+              <label for="inq-name">Your name or studio</label>
+              <input id="inq-name" name="name" type="text" autocomplete="name" placeholder="e.g. Henrik Lind · Lind Audio">
+            </div>
+            <div class="field">
+              <label for="inq-scope">Inquiry type</label>
+              <select id="inq-scope" name="scope">
+                <option value="Product Visualization & Look-Dev">Product Visualization &amp; Look-Dev</option>
+                <option value="Full-Time / Contract 3D Role">Full-Time / Contract 3D Role</option>
+                <option value="Turntable & Shader Calibration">Turntable &amp; Shader Calibration</option>
+                <option value="Exhibition / Editorial Commission">Exhibition / Editorial Commission</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inq-notes">Brief notes, deliverables, or target timeline</label>
+              <textarea id="inq-notes" name="notes" placeholder="Describe the hardware, materials, or role scope..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" type="submit">Open email draft</button>
+              <button class="btn-secondary" type="button" id="copy-brief-btn">Copy brief text</button>
+            </div>
+            <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="footer-disclosure" data-bind="persona.sampleDisclosure">
+        Illustrative sample portfolio for ThePortfolio.cv. Maren Solberg is a fictional persona and maren.solberg@example.com is a placeholder address. All 3D models, materials, renders, and mesh metrics shown here are original Blender 4.5.12 LTS production assets created for this template.
+      </p>
+      <div class="footer-meta">
+        <a href="cv.html">Printable CV</a>
+        <a href="fonts/familjen-grotesk/OFL.txt">Familjen Grotesk (OFL)</a>
+        <a href="#exhibition">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="plate-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <h2 class="lightbox-title" id="lightbox-title">Plate Inspection</h2>
+        <button class="btn-secondary" type="button" id="lightbox-close">Close</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="assets/kestrel/hero-beauty.webp" alt="">
+      </div>
+      <div class="lightbox-foot">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox-nav">
+          <button class="btn-secondary" type="button" id="lightbox-prev">Previous</button>
+          <button class="btn-secondary" type="button" id="lightbox-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

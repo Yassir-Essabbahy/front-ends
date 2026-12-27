@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curriculum Vitae — Maren Koster (Illustrative Demo)</title>
+  <meta name="description" content="Printable HTML Curriculum Vitae for Maren Koster, Graphic & Interface Designer (illustrative sample).">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="cv">
+  <a class="skip-link" href="#cv-main">Skip to CV content</a>
+
+  <main id="cv-main" class="cv-shell">
+    <div class="cv-toolbar no-print">
+      <a class="btn" href="index.html">Back to portfolio</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn" id="cv-mailto-btn" href="mailto:maren@koster-design.example.com">Email Maren</a>
+        <button type="button" class="btn btn-primary" id="cv-print-btn">Print or save PDF</button>
+      </div>
+    </div>
+
+    <article class="cv-sheet">
+      <header class="cv-top">
+        <div>
+          <h1 class="cv-name" data-bind="profile.wordmark">Maren Koster</h1>
+          <p style="margin:8px 0 0;font-weight:700;color:var(--blue)">
+            <span data-bind="profile.role">Graphic &amp; Interface Designer</span> ·
+            <span data-bind="profile.location">Basel, Switzerland</span>
+          </p>
+        </div>
+        <div class="cv-contact">
+          <div><a id="cv-email-link" href="mailto:maren@koster-design.example.com">maren@koster-design.example.com</a></div>
+          <div class="mono" style="font-size:0.84rem;color:var(--ink-muted)" data-bind="profile.website">koster-design.example.com</div>
+          <div style="font-size:0.84rem;color:var(--ink-muted)">Illustrative Demo CV · ThePortfolio.cv</div>
+        </div>
+      </header>
+
+      <section class="cv-section" aria-labelledby="cv-summary-h">
+        <h2 id="cv-summary-h">Profile</h2>
+        <p id="cv-summary">
+          Graphic and interface designer based in Basel. I use type, spacing and color to help people find their way through public buildings and transport networks.
+        </p>
+        <p class="disclosure-note" style="margin-top:12px" data-bind="profile.disclosure">
+          Illustrative sample portfolio for ThePortfolio.cv. Maren Koster, all concept projects, and example.com addresses are fictional demonstrations—no real client work, NDAs, or employment history are claimed.
+        </p>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-exp-h">
+        <h2 id="cv-exp-h">Selected projects</h2>
+        <div id="cv-experience"></div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-edu-h">
+        <h2 id="cv-edu-h">Education</h2>
+        <div id="cv-education"></div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-skills-h">
+        <h2 id="cv-skills-h">Disciplines, tools &amp; languages</h2>
+        <div class="cv-columns">
+          <div>
+            <h3>Disciplines</h3>
+            <ul class="cv-simple-list" id="cv-disciplines"></ul>
+          </div>
+          <div>
+            <h3>Production &amp; tools</h3>
+            <ul class="cv-simple-list" id="cv-tools"></ul>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <ul class="cv-simple-list" id="cv-languages"></ul>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

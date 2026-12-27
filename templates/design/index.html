@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maren Koster — Graphic &amp; Interface Designer</title>
+  <meta name="description" content="Personal project index and deep design studies by Maren Koster, graphic and interface designer (illustrative portfolio sample).">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="portfolio">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top" aria-label="Maren Koster home">
+        <span class="brand-square" aria-hidden="true"></span>
+        <span>MK · Basel</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#study-klangbau">Klangbau · Print</a>
+        <a href="#study-meridian">Meridian · UI</a>
+        <a href="#index">Project Index</a>
+        <a href="#specimen">System</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="cv.html">Demo CV</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="mobile-drawer-head">
+      <span class="brand-mark" style="color:inherit">
+        <span class="brand-square" aria-hidden="true"></span>
+        <span data-bind="profile.wordmark">Maren Koster</span>
+      </span>
+      <button type="button" class="mobile-drawer-close" id="menu-close">Close</button>
+    </div>
+
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <a href="#practice">Practice</a>
+      <a href="#study-klangbau">Klangbau Basel</a>
+      <a href="#study-meridian">Meridian Rail</a>
+      <a href="#index">Project Index</a>
+      <a href="#specimen">System</a>
+      <a href="cv.html">Demo CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div style="font-size:0.9rem;color:rgba(247,246,242,0.78)">
+      <div data-bind="profile.email">maren@koster-design.example.com</div>
+      <div data-bind="profile.location">Basel, Switzerland</div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Section 1: Bold Swiss Signature & Full-Width Opening Identity Artwork -->
+    <section class="hero" id="top" aria-labelledby="site-wordmark">
+      <div class="container">
+        <div class="wordmark-bar">
+          <h1 class="wordmark" id="site-wordmark" data-bind="profile.wordmark">Maren Koster</h1>
+          <div class="hero-summary">
+            <p class="hero-role">
+              <span data-bind="profile.role">Graphic &amp; Interface Designer</span> ·
+              <span data-bind="profile.location">Basel, Switzerland</span>
+            </p>
+            <p class="hero-lead" data-bind="profile.lead">
+              I design visual identities and interfaces, from concert hall signage to train timetables.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#study-klangbau">Read two studies</a>
+              <a class="btn" href="#index">Browse project index</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-plate">
+          <div class="plate-frame">
+            <img
+              id="hero-artwork-img"
+              src="assets/img/hero-klangbau.webp"
+              width="1600"
+              height="920"
+              alt="Klangbau Basel autumn season identity application: F4 Swiss offset poster in paper white, dense black, ultramarine, and citrus alongside an anodized cobalt hall wayfinding sign, a matte black 12-inch vinyl edition, and a citrus season pass."
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="plate-caption">
+            <span><strong id="hero-artwork-caption">Klangbau Basel (concept study) — F4 poster, Saal 2 wayfinding plate, 12-inch LP sleeve, and season pass.</strong></span>
+            <span class="plate-spec" id="hero-artwork-spec">Two spot colors (ultramarine and citrus) plus black on paper white</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 2: Practice & Editorial Offer (Offset Margin Band) -->
+    <section class="band band-surface" id="practice" aria-labelledby="practice-heading">
+      <div class="container offset-grid">
+        <div class="practice-meta">
+          <div class="availability-note" data-bind="profile.availability">
+            Available for identity and interface projects
+          </div>
+          <div class="disclosure-note" data-bind="profile.disclosure">
+            Illustrative sample portfolio for ThePortfolio.cv. Maren Koster, all concept projects, and example.com addresses are fictional demonstrations—no real client work, NDAs, or employment history are claimed.
+          </div>
+        </div>
+
+        <div>
+          <h2 id="practice-heading" data-bind="profile.practiceHeading">
+            One typographic discipline across paper, signage, and screens
+          </h2>
+          <p data-bind="profile.practiceBody">
+            This portfolio pairs graphic identity concepts for print and signage with responsive web interface studies built on shared grid proportions, measured WCAG 2.1 contrast tokens, and zero-dependency HTML/CSS.
+          </p>
+          <ul class="capability-list" id="capabilities-list">
+            <li>
+              <strong>Visual Identity &amp; Print</strong>
+              <span>Grid systems, bilingual poster series, book and monograph typography, press-ready spot-ink specifications.</span>
+            </li>
+            <li>
+              <strong>Digital Product UI</strong>
+              <span>Information architecture, responsive timetable and reading layouts, outdoor-legible color tokens, keyboard-first flows.</span>
+            </li>
+            <li>
+              <strong>Design Systems &amp; Handover</strong>
+              <span>Documented component libraries, semantic HTML/CSS prototypes, contrast audits, and specimen manuals.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Deep Study I — Klangbau Basel (Full-Width Graphic Identity Study) -->
+    <section class="band" id="study-klangbau" aria-labelledby="klangbau-heading">
+      <div class="container">
+            <div class="study-header">
+          <div>
+            <h2 id="klangbau-heading" data-study="klangbau.title">Klangbau Basel</h2>
+            <p class="study-subtitle" data-study="klangbau.subtitle">
+              Concept identity for an acoustic pavilion: poster grid, signage, booklet spread, and tickets
+            </p>
+          </div>
+          <dl class="study-facts">
+            <div>
+              <dt>Discipline</dt>
+              <dd data-study="klangbau.discipline">Graphic Identity &amp; Spatial Print</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd class="tnum" data-study="klangbau.year">2026</dd>
+            </div>
+            <div>
+              <dt>Context</dt>
+              <dd data-study="klangbau.context">Concept study · Cultural venue identity</dd>
+            </div>
+            <div>
+              <dt>Next Study</dt>
+              <dd><a href="#study-meridian">Meridian Rail UI</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="study-narrative">
+          <div class="narrative-block">
+            <h3>Brief &amp; constraints</h3>
+            <p data-study="klangbau.brief">
+              Concept brief: design one unified typographic identity for a fictional Basel acoustic hall that scales coherently across an F4 street poster, a directional hall sign, a 12-inch vinyl sleeve, a pocket program spread, and hall-coded tickets using a tight palette of two spot colors plus black.
+            </p>
+          </div>
+          <div class="narrative-block">
+            <h3>Individual responsibility</h3>
+            <p data-study="klangbau.responsibility">
+              Concept direction and sole execution of the typographic hierarchy, asymmetric 6-column poster grid, palette of two spot colors plus black (dense black, ultramarine, citrus), hall wayfinding plate, booklet spread, and ticket architecture shown here.
+            </p>
+          </div>
+        </div>
+
+        <figure style="margin:0">
+          <div class="plate-frame">
+            <img
+              id="klangbau-app-img"
+              src="assets/img/klangbau-physical.webp"
+              width="1440"
+              height="860"
+              alt="Klangbau Basel concept print applications: an open pocket program booklet showing October to November concert listings and an acoustic seating zone diagram beside three perforated concert tickets in ultramarine, citrus, and paper white."
+            >
+          </div>
+          <figcaption class="plate-caption">
+            <span id="klangbau-app-caption">Concept booklet spread (110 × 175 mm proportions) paired with hall-coded ticket formats.</span>
+            <span class="plate-spec" id="klangbau-app-spec">Saal 1 (Ultramarine) · Saal 2 (Citrus) · Atelier (Paper White)</span>
+          </figcaption>
+        </figure>
+
+        <!-- Study I Iteration Stepper -->
+        <div class="iteration-box" data-stepper="klangbau">
+          <div class="iteration-head">
+            <div>
+              <h3>Design iterations</h3>
+              <p style="color:var(--ink-muted);margin:0">Step through three poster drafts comparing hierarchy, ink discipline, and column scanning.</p>
+            </div>
+            <div class="iter-tabs" role="group" aria-label="Klangbau Basel iterations" id="klangbau-iter-tabs"></div>
+          </div>
+
+          <div class="iter-panel" aria-live="polite">
+            <div class="plate-frame">
+              <img id="klangbau-iter-img" src="assets/img/klangbau-after.webp" width="1280" height="800" alt="Revised Klangbau concept poster featuring a left citrus rail, dense black stacked title, ultramarine acoustic bar chart, and clean three-column concert timetable.">
+            </div>
+            <div class="iter-copy">
+              <h4 id="klangbau-iter-heading">Citrus structural rail with open paper-white ledger</h4>
+              <p id="klangbau-iter-summary">Moving season dates into a left citrus rail freed the paper-white sheet for 92 px dense black display type and a three-column timetable ledger, separating date, ensemble, and hall into aligned vertical tracks.</p>
+              <div class="iter-note" id="klangbau-iter-note">Applied consistently across the poster, Saal 2 sign, LP sleeve, booklet spread, and tickets.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study I Verifiable Design Outcomes -->
+        <div class="outcomes-strip">
+          <h3>Observable design outcomes</h3>
+          <div class="outcomes-grid" id="klangbau-outcomes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Visual Decision Lab I — Klangbau Interactive Comparison -->
+    <section class="band band-stone" id="compare-klangbau" aria-labelledby="compare-klangbau-heading">
+      <div class="container">
+        <div class="compare-head">
+          <div>
+            <h2 id="compare-klangbau-heading">Visual decision: Replacing a centered 4-ink layout with an asymmetric three-color grid</h2>
+            <p style="margin:0;color:var(--ink-muted)">
+              Drag the divider or select a preset to compare Draft A (centered four-color draft) directly against the revised asymmetric concept.
+            </p>
+          </div>
+          <div class="compare-controls" role="group" aria-label="Klangbau comparison view presets" data-compare-presets="klangbau">
+            <button type="button" class="compare-preset" data-value="100" aria-pressed="false">Draft A only</button>
+            <button type="button" class="compare-preset" data-value="24" aria-pressed="true">Split poster</button>
+            <button type="button" class="compare-preset" data-value="0" aria-pressed="false">Revised only</button>
+          </div>
+        </div>
+
+        <div class="compare-widget" data-compare="klangbau">
+          <div class="compare-stage" style="--pos: 24%">
+            <div class="compare-layer compare-after">
+              <img src="assets/img/klangbau-after.webp" width="1280" height="800" alt="After view: revised asymmetric Klangbau poster with citrus rail, dense black display type, and three-column schedule.">
+            </div>
+            <div class="compare-layer compare-before">
+              <img src="assets/img/klangbau-before.webp" width="1280" height="800" alt="Before view: centered Klangbau poster draft with four muted colors and inline schedule.">
+            </div>
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                </svg>
+              </div>
+            </div>
+            <span class="compare-tag compare-tag-before">Draft A — Centered 4-Ink</span>
+            <span class="compare-tag compare-tag-after">Revised — Asymmetric Concept</span>
+          </div>
+
+          <div class="compare-range-row">
+            <label for="compare-range-klangbau">Split position</label>
+            <input
+              id="compare-range-klangbau"
+              class="compare-range"
+              type="range"
+              min="0"
+              max="100"
+              value="24"
+              aria-label="Compare Klangbau Draft A and Revised poster"
+            >
+            <span class="mono" data-compare-readout="klangbau">24% / 76%</span>
+          </div>
+        </div>
+
+        <table class="compare-table" id="klangbau-compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Decision area</th>
+              <th scope="col">Draft A (Before)</th>
+              <th scope="col">Revised Concept (After)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Deep Study II — Meridian Rail Planner (Scale Shift: Offset Editorial Layout) -->
+    <section class="band band-surface" id="study-meridian" aria-labelledby="meridian-heading">
+      <div class="container">
+        <div class="offset-grid offset-grid-reverse">
+          <div class="offset-push">
+            <div class="study-header" style="grid-template-columns:1fr;margin-bottom:24px">
+              <div>
+                <h2 id="meridian-heading" data-study="meridian.title">Meridian Rail Planner</h2>
+                <p class="study-subtitle" data-study="meridian.subtitle">
+                  Concept interface for cross-border timetables and single-screen mobile transfers
+                </p>
+              </div>
+              <dl class="study-facts">
+                <div>
+                  <dt>Discipline</dt>
+                  <dd data-study="meridian.discipline">Digital Product UI &amp; Responsive Layout</dd>
+                </div>
+                <div>
+                  <dt>Year</dt>
+                  <dd class="tnum" data-study="meridian.year">2026</dd>
+                </div>
+                <div>
+                  <dt>Context</dt>
+                  <dd data-study="meridian.context">Concept study · Transit interface</dd>
+                </div>
+                <div>
+                  <dt>Previous Study</dt>
+                  <dd><a href="#study-klangbau">Klangbau Basel</a></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="narrative-block" style="margin-bottom:22px">
+              <h3>Brief &amp; constraints</h3>
+              <p data-study="meridian.brief">
+                Concept brief: design a regional rail planner pairing a 1440 px desktop timetable with a 360 px mobile live transfer view so a three-leg journey, platform numbers, and tight transfer alert stay visible above the fold with WCAG AA/AAA text contrast.
+              </p>
+            </div>
+
+            <div class="narrative-block">
+              <h3>Individual responsibility</h3>
+              <p data-study="meridian.responsibility">
+                Concept architecture and visual design of the 1440 px desktop planner, 360 px mobile single-screen itinerary, high-contrast color token pairs, tabular time alignment, and transfer alert pattern shown here.
+              </p>
+            </div>
+          </div>
+
+          <aside aria-label="Meridian observable outcomes">
+            <div class="outcomes-strip" style="margin-top:0;border-top:2px solid var(--ink)">
+              <h3>Observable design outcomes</h3>
+              <div id="meridian-outcomes" style="display:flex;flex-direction:column;gap:18px;margin-top:16px"></div>
+            </div>
+          </aside>
+        </div>
+
+        <figure style="margin:clamp(28px,4vw,48px) 0 0">
+          <div class="plate-frame">
+            <img
+              id="meridian-app-img"
+              src="assets/img/meridian-responsive.webp"
+              width="1440"
+              height="880"
+              alt="Meridian Rail Planner responsive concept pairing a 1440 px desktop timetable showing Basel SBB to Brig departures with a 360 px mobile live transfer view displaying a 5-minute Bern transfer in high-contrast citrus."
+            >
+          </div>
+          <figcaption class="plate-caption">
+            <span id="meridian-app-caption">Paired desktop timetable layout (1440 px frame) and single-screen mobile transfer view (360 px frame).</span>
+            <span class="plate-spec" id="meridian-app-spec">Calculated contrast 8.0:1–18.2:1 · 48 px control height</span>
+          </figcaption>
+        </figure>
+
+        <!-- Study II Iteration Stepper -->
+        <div class="iteration-box" data-stepper="meridian">
+          <div class="iteration-head">
+            <div>
+              <h3>Interface iterations</h3>
+              <p style="color:var(--ink-muted);margin:0">Inspect how a wide timetable evolved into a single-screen mobile transfer rail.</p>
+            </div>
+            <div class="iter-tabs" role="group" aria-label="Meridian Rail iterations" id="meridian-iter-tabs"></div>
+          </div>
+
+          <div class="iter-panel" aria-live="polite">
+            <div class="plate-frame">
+              <img id="meridian-iter-img" src="assets/img/meridian-after.webp" width="1280" height="800" alt="Revised Meridian mobile concept fitting Basel SBB departure, Bern 5-minute transfer alert in citrus, and Brig arrival inside a single screen with 48 px buttons.">
+            </div>
+            <div class="iter-copy">
+              <h4 id="meridian-iter-heading">All three legs and primary action fit in one mobile screen</h4>
+              <p id="meridian-iter-summary">Removing nested card chrome in favor of a hairline tabular ledger fits departure, transfer alert, arrival, and the 48 px ticket button inside one mobile screen, with explicit citrus-and-black transfer text at 15.3:1 contrast.</p>
+              <div class="iter-note" id="meridian-iter-note">Raises filter pills and primary action to 48 px height and keeps all text &gt;= 8.0:1.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Visual Decision Lab II — Meridian Interactive Comparison -->
+    <section class="band band-stone" id="compare-meridian" aria-labelledby="compare-meridian-heading">
+      <div class="container">
+        <div class="compare-head">
+          <div>
+            <h2 id="compare-meridian-heading">Visual decision: Compressing a 3-leg mobile transfer into one high-contrast screen</h2>
+            <p style="margin:0;color:var(--ink-muted)">
+              Compare the earlier padded card stack against the revised proportional timeline to inspect contrast, fold visibility, and control height.
+            </p>
+          </div>
+          <div class="compare-controls" role="group" aria-label="Meridian comparison view presets" data-compare-presets="meridian">
+            <button type="button" class="compare-preset" data-value="100" aria-pressed="false">Card Stack only</button>
+            <button type="button" class="compare-preset" data-value="19" aria-pressed="true">Split phone UI</button>
+            <button type="button" class="compare-preset" data-value="0" aria-pressed="false">Timeline only</button>
+          </div>
+        </div>
+
+        <div class="compare-widget" data-compare="meridian">
+          <div class="compare-stage" style="--pos: 19%">
+            <div class="compare-layer compare-after">
+              <img src="assets/img/meridian-after.webp" width="1280" height="800" alt="Revised mobile UI: single-screen tabular timetable with 8.0:1–18.2:1 text contrast, 48 px controls, and explicit citrus transfer banner.">
+            </div>
+            <div class="compare-layer compare-before">
+              <img src="assets/img/meridian-before.webp" width="1280" height="800" alt="Before mobile UI: padded cards pushing second train leg below the fold with 3.1:1 grey text and an 8 px red dot.">
+            </div>
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                </svg>
+              </div>
+            </div>
+            <span class="compare-tag compare-tag-before">Before — Padded Card Stack</span>
+            <span class="compare-tag compare-tag-after">Revised — Proportional Timeline</span>
+          </div>
+
+          <div class="compare-range-row">
+            <label for="compare-range-meridian">Split position</label>
+            <input
+              id="compare-range-meridian"
+              class="compare-range"
+              type="range"
+              min="0"
+              max="100"
+              value="19"
+              aria-label="Compare Meridian before card stack and revised proportional timeline"
+            >
+            <span class="mono" data-compare-readout="meridian">19% / 81%</span>
+          </div>
+        </div>
+
+        <table class="compare-table" id="meridian-compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Interface constraint</th>
+              <th scope="col">Card Stack (Before)</th>
+              <th scope="col">Proportional Rail (Revised)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Personal Project Index (Browse by Name or Visually) -->
+    <section class="band" id="index" aria-labelledby="index-heading">
+      <div class="container">
+        <div class="offset-grid" style="margin-bottom:28px">
+          <div>
+            <h2 id="index-heading">Selected project index</h2>
+          </div>
+          <div>
+            <p style="color:var(--ink-muted);margin:0">
+              Browse concept studies by discipline or switch to full visual sheets. Select any archive row to inspect print or interface specifications, or jump straight into either deep study.
+            </p>
+          </div>
+        </div>
+
+        <div class="index-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter projects by discipline" id="index-filters">
+            <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="Graphic Identity" aria-pressed="false">Graphic Identity</button>
+            <button type="button" class="filter-btn" data-filter="Digital UI" aria-pressed="false">Digital UI</button>
+            <button type="button" class="filter-btn" data-filter="Editorial & Type" aria-pressed="false">Editorial &amp; Type</button>
+          </div>
+
+          <div class="view-group" role="group" aria-label="Index display mode">
+            <button type="button" class="filter-btn" id="view-list-btn" aria-pressed="true">Index list</button>
+            <button type="button" class="filter-btn" id="view-sheets-btn" aria-pressed="false">Visual sheets</button>
+          </div>
+        </div>
+
+        <!-- List Mode Container -->
+        <div class="index-layout mode-list" id="index-list-view">
+          <ul class="index-rows" id="index-rows" aria-label="Project list"></ul>
+          <aside class="index-preview" id="index-preview" aria-live="polite"></aside>
+        </div>
+
+        <!-- Visual Sheets Mode Container -->
+        <div class="sheets-grid" id="index-sheets-view" hidden></div>
+      </div>
+    </section>
+
+    <!-- Section 8: Swiss Ink & Typographic Specimen Proof -->
+    <section class="band band-surface" id="specimen" aria-labelledby="specimen-heading">
+      <div class="container">
+        <div class="offset-grid">
+          <div>
+            <h2 id="specimen-heading">Typographic &amp; ink specification</h2>
+          </div>
+          <div>
+            <p style="color:var(--ink-muted)" data-bind="specimen.description">
+              This portfolio uses the same production rules applied to client work: four deliberate inks with measured luminance contrast, self-hosted Open Font License typefaces, and a 12-column Swiss grid.
+            </p>
+          </div>
+        </div>
+
+        <div class="swatch-grid" id="swatch-grid"></div>
+
+        <div class="specimen-box" id="specimen-box">
+          <div class="specimen-bar">
+            <div class="iter-tabs" role="group" aria-label="Type specimen scale">
+              <button type="button" class="iter-btn" data-scale-btn="poster" aria-pressed="true">Poster · Archivo 900</button>
+              <button type="button" class="iter-btn" data-scale-btn="heading" aria-pressed="false">Heading · Archivo 800</button>
+              <button type="button" class="iter-btn" data-scale-btn="body" aria-pressed="false">Reading · Instrument 64ch</button>
+            </div>
+            <button type="button" class="iter-btn" id="grid-toggle-btn" aria-pressed="false">Show 12-column grid</button>
+          </div>
+
+          <p class="specimen-sample" id="specimen-sample" data-scale="poster">
+            Clear grids survive offset print, wide screens, and 360 px viewports.
+          </p>
+          <p class="mono" id="specimen-meta" style="font-size:0.82rem;color:var(--ink-muted);margin:0">
+            Archivo Black 900 · Tracking -0.035em · Line-height 0.96 · Self-hosted OFL 1.1
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 9: Contact, Printable Demo CV & Colophon (Dense Black Signature Band) -->
+  <footer class="band band-ink" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h2>Direct contact &amp; printable demo CV</h2>
+          <p style="color:rgba(247,246,242,0.84)">
+            Use the sample example.com address below to test direct contact actions, or open the printable HTML Curriculum Vitae template.
+          </p>
+          <a class="contact-email-link" id="contact-email-link" href="mailto:maren@koster-design.example.com">
+            maren@koster-design.example.com
+          </a>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-on-dark" id="copy-email-btn">Copy email address</button>
+            <a class="btn btn-outline-dark" href="cv.html">Open printable CV</a>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div style="font-size:0.94rem;color:rgba(247,246,242,0.82)">
+          <p style="margin-bottom:10px"><strong style="color:#FFFFFF">Location:</strong> <span data-bind="profile.location">Basel, Switzerland</span></p>
+          <p style="margin-bottom:10px"><strong style="color:#FFFFFF">Direct mail:</strong> <span data-bind="profile.email">maren@koster-design.example.com</span></p>
+          <p style="margin:0"><strong style="color:#FFFFFF">Portfolio editability:</strong> Edit <span class="mono">content.js</span> directly with any text editor; no build step required.</p>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <span data-bind="profile.disclosure">Illustrative sample portfolio for ThePortfolio.cv. Maren Koster, all concept projects, and example.com addresses are fictional demonstrations—no real client work, NDAs, or employment history are claimed.</span>
+        <span>Fonts: Archivo, Instrument Sans &amp; IBM Plex Mono (<a href="assets/fonts/OFL.txt">SIL OFL 1.1</a>) · <a href="#top">Back to top</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Detail Sheet Dialog for Archive Entries -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dialog-title" style="margin:0">Project detail</h3>
+          <p id="dialog-subtitle" style="margin:4px 0 0;color:var(--ink-muted);font-size:0.94rem"></p>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close">Close</button>
+      </div>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

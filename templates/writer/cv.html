@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curriculum Vitae — Ruth Halvorsen</title>
+  <meta name="description" content="Printable editorial and copywriting curriculum vitae for Ruth Halvorsen (illustrative sample profile).">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./cv.css">
+  <script src="./content.js" defer></script>
+  <script src="./cv.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#cv-document">Skip to curriculum vitae</a>
+
+  <div class="cv-toolbar" role="region" aria-label="Document controls">
+    <div class="cv-toolbar-inner">
+      <a class="cv-back-link" href="./index.html">Back to portfolio</a>
+      <div class="cv-toolbar-actions">
+        <button type="button" class="cv-btn cv-btn-primary" id="cv-print-btn">Print or save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="cv-sheet" id="cv-document">
+    <header class="cv-header">
+      <div class="cv-header-main">
+        <h1 class="cv-name" id="cv-name">Ruth Halvorsen</h1>
+        <p class="cv-headline" id="cv-headline">Essayist, Brand Copywriter &amp; UX Writer</p>
+      </div>
+      <div class="cv-contact">
+        <p id="cv-location">Portland, Oregon &amp; Remote</p>
+        <p><a id="cv-email" href="mailto:ruth@halvorsen-desk.example.com">ruth@halvorsen-desk.example.com</a></p>
+        <p><a href="./index.html" id="cv-site">Portfolio</a></p>
+        <p id="cv-availability">Available for editorial &amp; product commissions</p>
+      </div>
+    </header>
+
+    <p class="cv-disclosure" id="cv-disclosure">
+      Illustrative sample CV: Ruth Halvorsen, organizations, publications, and dates below are fictional examples for demonstration.
+    </p>
+
+    <section class="cv-section" aria-labelledby="cv-summary-heading">
+      <h2 class="cv-section-title" id="cv-summary-heading">Editorial Profile</h2>
+      <p class="cv-summary" id="cv-summary"></p>
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-exp-heading">
+      <h2 class="cv-section-title" id="cv-exp-heading">Experience &amp; Commissions</h2>
+      <div class="cv-exp-list" id="cv-exp-list"></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-pub-heading">
+      <h2 class="cv-section-title" id="cv-pub-heading">Selected Samples &amp; Publications</h2>
+      <table class="cv-table">
+        <thead>
+          <tr>
+            <th scope="col">Year</th>
+            <th scope="col">Work</th>
+            <th scope="col">Publication / Client</th>
+            <th scope="col">Format</th>
+          </tr>
+        </thead>
+        <tbody id="cv-pub-tbody"></tbody>
+      </table>
+    </section>
+
+    <div class="cv-two-col">
+      <section class="cv-section" aria-labelledby="cv-cap-heading">
+        <h2 class="cv-section-title" id="cv-cap-heading">Core Capabilities</h2>
+        <ul class="cv-cap-list" id="cv-cap-list"></ul>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-edu-heading">
+        <h2 class="cv-section-title" id="cv-edu-heading">Education</h2>
+        <div id="cv-edu-list"></div>
+      </section>
+    </div>
+
+    <footer class="cv-footer">
+      <p>Select a title to read the full piece in the portfolio.</p>
+    </footer>
+  </main>
+</body>
+</html>

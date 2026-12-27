@@ -1,0 +1,1530 @@
+/* ==========================================================================
+   Maren Solberg — 3D Industrial Design Exhibition Stylesheet
+   Warm architectural stone ground, deep basalt ink, saturated museum vermilion.
+   Neutral grotesk typography (Familjen Grotesk), zero external dependencies.
+   ========================================================================== */
+
+:root {
+  --stone-bg: #E8E2D9;
+  --stone-recess: #DED7CC;
+  --stone-card: #F3EFE8;
+  --stone-rule: #CFC7BA;
+  --stone-rule-strong: #B8AEA0;
+
+  --ink: #171513;
+  --ink-muted: #524D45;
+  --ink-subtle: #665F56;
+
+  --vermilion: #C22A12;
+  --vermilion-hover: #A5220D;
+  --vermilion-dot: #D63015;
+  --vermilion-soft: rgba(194, 42, 18, 0.11);
+
+  --alcove-bg: #1A1816;
+  --alcove-surface: #23201D;
+  --alcove-rule: #35312C;
+  --alcove-ink: #F2EDE6;
+  --alcove-muted: #B6AEA2;
+
+  --font-sans: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --container-max: 1320px;
+  --gutter: clamp(18px, 3.6vw, 48px);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--stone-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--stone-bg);
+  color: var(--ink);
+  overflow-x: clip;
+  accent-color: var(--vermilion);
+}
+
+::selection {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.alcove :focus-visible {
+  outline-color: #F46348;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 900;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--stone-card);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* --------------------------------------------------------------------------
+   Asymmetrical, Almost Silent Exhibition Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(232, 226, 217, 0.92);
+  border-bottom: 1px solid var(--stone-rule);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .site-header {
+    background: rgba(232, 226, 217, 0.84);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 58px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.brand-role {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--ink);
+}
+
+.nav-links a.nav-cv {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--stone-rule-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--stone-rule);
+  background: var(--stone-bg);
+  padding: 12px var(--gutter) 20px;
+}
+
+.mobile-drawer[data-open="true"] {
+  display: block;
+}
+
+.mobile-drawer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.mobile-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 1rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--stone-rule);
+}
+
+/* --------------------------------------------------------------------------
+   Section 1: Opening Exhibition Room (Hero Vermilion Object + Turntable)
+   Designed to shine at 1080x648 gallery thumbnail, 1440 desktop, 768 & 360.
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-block: clamp(18px, 2.8vh, 36px) clamp(40px, 6vw, 76px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.36fr) minmax(0, 0.64fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: stretch;
+}
+
+.hero-placard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 6px;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.15rem, 3.8vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.hero-intro {
+  margin: 16px 0 0;
+  max-width: 38ch;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 22px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--vermilion);
+  color: #FFFFFF;
+  border: 1px solid var(--vermilion);
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+}
+
+.btn-primary:hover {
+  background: var(--vermilion-hover);
+  border-color: var(--vermilion-hover);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--stone-rule-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+  background: rgba(23, 21, 19, 0.04);
+}
+
+.hero-wall-label {
+  border-top: 1px solid var(--stone-rule);
+  padding-top: 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.wall-label-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wall-label-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+/* Hero Sculptural Stage & Turntable Rail */
+.stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.turntable-viewport {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--stone-recess);
+  border: 1px solid var(--stone-rule);
+  aspect-ratio: 3 / 2;
+  max-height: min(62vh, 540px);
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.turntable-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.turntable-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.stage-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.stage-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(243, 239, 232, 0.90);
+  border: 1px solid rgba(23, 21, 19, 0.10);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.stage-expand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(243, 239, 232, 0.92);
+  border: 1px solid rgba(23, 21, 19, 0.14);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.stage-expand:hover {
+  background: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.stage-drag-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(23, 21, 19, 0.72);
+  color: #F4F0E9;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.turntable-viewport.has-interacted .stage-drag-hint {
+  opacity: 0;
+}
+
+/* Interactive Pass + Turntable Control Bar */
+.turntable-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  background: var(--stone-card);
+  border: 1px solid var(--stone-rule);
+  border-radius: var(--radius-md);
+}
+
+.pass-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pass-btn:hover {
+  color: var(--ink);
+  background: rgba(23, 21, 19, 0.05);
+}
+
+.pass-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--stone-card);
+  border-color: var(--ink);
+}
+
+.pass-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(23, 21, 19, 0.22);
+}
+
+.pass-btn[aria-pressed="true"] .pass-swatch {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 210px;
+  max-width: 310px;
+}
+
+.spin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--stone-rule-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.spin-btn:hover {
+  border-color: var(--ink);
+}
+
+.spin-btn[aria-pressed="true"] {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFFFFF;
+}
+
+.orbit-slider {
+  flex: 1;
+  min-width: 90px;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--vermilion);
+}
+
+.pass-caption {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  padding-inline: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Section Rhythm & Gallery Typography
+   -------------------------------------------------------------------------- */
+.exhibition-section {
+  padding-block: clamp(56px, 8vw, 104px);
+  border-top: 1px solid var(--stone-rule);
+}
+
+.section-heading {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.section-lead {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font-size: 1.03125rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Section 2: Kestrel-04 Production Breakdown & Real Blender Telemetry
+   -------------------------------------------------------------------------- */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.decision-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.decision-list li {
+  padding-top: 16px;
+  border-top: 1px solid var(--stone-rule);
+}
+
+.decision-list h3 {
+  margin: 0 0 6px;
+  font-size: 1.03125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.decision-list p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  max-width: 58ch;
+}
+
+.spec-sheet {
+  background: var(--stone-card);
+  border: 1px solid var(--stone-rule);
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.spec-sheet-title {
+  margin: 0 0 18px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.spec-dl {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--stone-rule);
+}
+
+.spec-row dt {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Section 3: Macro Surface & Topology Plates (Asymmetric 60 / 40 Editorial Pair)
+   -------------------------------------------------------------------------- */
+.plates-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.macro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+.plate-figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.plate-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--stone-recess);
+  border: 1px solid var(--stone-rule);
+}
+
+.plate-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out-expo);
+}
+
+.plate-frame:hover img {
+  transform: scale(1.015);
+}
+
+.plate-zoom-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(23, 21, 19, 0.18);
+  background: rgba(243, 239, 232, 0.94);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.plate-zoom-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.plate-caption h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.plate-caption p {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  max-width: 56ch;
+}
+
+/* --------------------------------------------------------------------------
+   Section 4: Material & Look-Dev Calibration Board
+   -------------------------------------------------------------------------- */
+.material-stage {
+  margin-top: clamp(24px, 3.5vw, 38px);
+  display: grid;
+  gap: 20px;
+}
+
+.pbr-board-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--stone-rule);
+  background: var(--stone-recess);
+}
+
+.pbr-board-frame img {
+  width: 100%;
+  aspect-ratio: 1400 / 640;
+  object-fit: cover;
+}
+
+.pbr-markers {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pbr-hotspot {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+
+.pbr-hotspot::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 12px;
+  height: 3px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+
+.pbr-hotspot:hover::after {
+  background: rgba(23, 21, 19, 0.35);
+}
+
+.pbr-hotspot[aria-pressed="true"]::after {
+  background: var(--vermilion);
+}
+
+.swatch-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+.swatch-tabs {
+  display: grid;
+  gap: 8px;
+}
+
+.swatch-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--stone-rule);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.swatch-tab:hover {
+  border-color: var(--ink-muted);
+}
+
+.swatch-tab[aria-pressed="true"] {
+  background: var(--stone-card);
+  border-color: var(--ink);
+}
+
+.swatch-tab-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.swatch-chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 21, 19, 0.2);
+  flex-shrink: 0;
+}
+
+.swatch-tab-name {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.swatch-tab-role {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.swatch-inspector {
+  background: var(--stone-card);
+  border: 1px solid var(--stone-rule);
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.swatch-inspector h3 {
+  margin: 0 0 6px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.swatch-inspector-note {
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  max-width: 54ch;
+}
+
+/* --------------------------------------------------------------------------
+   Section 5: Scale Shift — Vesper-02 Dark Basalt Alcove + Interactive Wipe
+   -------------------------------------------------------------------------- */
+.alcove {
+  background: var(--alcove-bg);
+  color: var(--alcove-ink);
+  border-top: 1px solid #2A2623;
+  border-bottom: 1px solid #2A2623;
+  padding-block: clamp(64px, 9vw, 116px);
+}
+
+.alcove .section-lead {
+  color: var(--alcove-muted);
+}
+
+.vesper-layout {
+  margin-top: clamp(28px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: clamp(24px, 3.6vw, 48px);
+  align-items: start;
+}
+
+.vesper-viewer-col {
+  display: grid;
+  gap: 14px;
+}
+
+.compare-stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--alcove-rule);
+  background: #121110;
+  aspect-ratio: 3 / 2;
+  user-select: none;
+}
+
+.compare-base,
+.compare-overlay-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.compare-base img,
+.compare-overlay-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-overlay-wrap {
+  clip-path: inset(0 50% 0 0);
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #F4EFE8;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--vermilion-dot);
+  border: 2px solid #F4EFE8;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.compare-badges {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.compare-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(26, 24, 22, 0.82);
+  border: 1px solid rgba(242, 237, 230, 0.16);
+  color: var(--alcove-ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.alcove-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  background: var(--alcove-surface);
+  border: 1px solid var(--alcove-rule);
+  border-radius: var(--radius-md);
+}
+
+.alcove-pass-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--alcove-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.alcove-pass-btn:hover {
+  color: var(--alcove-ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.alcove-pass-btn[aria-pressed="true"] {
+  background: var(--alcove-ink);
+  color: var(--alcove-bg);
+}
+
+.alcove-wipe-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--alcove-rule);
+  background: transparent;
+  color: var(--alcove-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.alcove-wipe-toggle[aria-pressed="true"] {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFFFFF;
+}
+
+.vesper-side {
+  display: grid;
+  gap: 20px;
+}
+
+.vesper-macro {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.vesper-macro .plate-frame {
+  background: #121110;
+  border-color: var(--alcove-rule);
+}
+
+.vesper-macro figcaption {
+  font-size: 0.875rem;
+  color: var(--alcove-muted);
+  line-height: 1.5;
+}
+
+.alcove-specs {
+  background: var(--alcove-surface);
+  border: 1px solid var(--alcove-rule);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.alcove-specs .spec-row {
+  border-top-color: var(--alcove-rule);
+}
+
+.alcove-specs .spec-row dt {
+  color: var(--alcove-muted);
+}
+
+.alcove-specs .spec-row dd {
+  color: var(--alcove-ink);
+}
+
+.alcove-notes {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--alcove-muted);
+  font-size: 0.90625rem;
+  line-height: 1.56;
+}
+
+/* --------------------------------------------------------------------------
+   Section 6: Study III — Silo-09 Ceramic Acoustic Vessel
+   -------------------------------------------------------------------------- */
+.silo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.silo-media {
+  display: grid;
+  gap: 12px;
+}
+
+.silo-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--stone-rule);
+  background: var(--stone-recess);
+}
+
+.silo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.silo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Section 7: Pipeline & Production Tooling
+   -------------------------------------------------------------------------- */
+.pipeline-stages {
+  margin-top: clamp(28px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pipeline-step {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+
+.pipeline-step h3 {
+  margin: 0 0 8px;
+  font-size: 1.03125rem;
+  font-weight: 600;
+}
+
+.pipeline-step p {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.stack-ledger {
+  margin-top: clamp(32px, 4.5vw, 52px);
+  background: var(--stone-card);
+  border: 1px solid var(--stone-rule);
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.stack-ledger h3 {
+  margin: 0 0 14px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+}
+
+/* --------------------------------------------------------------------------
+   Section 8: Practice, CV & Working Direct Contact
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.direct-contact-block {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.email-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.email-link {
+  font-size: clamp(1.125rem, 1.9vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.email-link:hover {
+  color: var(--vermilion);
+}
+
+.copy-status {
+  min-height: 1.3em;
+  font-size: 0.875rem;
+  color: var(--vermilion);
+  font-weight: 500;
+}
+
+.brief-composer {
+  background: var(--stone-card);
+  border: 1px solid var(--stone-rule);
+  border-radius: var(--radius-md);
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.brief-composer h3 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.brief-helper {
+  margin: 0 0 20px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  background: #FFFFFF;
+  border: 1px solid var(--stone-rule-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.field textarea {
+  min-height: 98px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 4px;
+}
+
+.form-feedback {
+  margin: 4px 0 0;
+  min-height: 1.3em;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Footer Colophon & Clear Fictional Sample Disclosure
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--stone-rule);
+  padding-block: 32px 44px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 36px;
+}
+
+.footer-disclosure {
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.55;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Accessible Native Lightbox Dialog
+   -------------------------------------------------------------------------- */
+dialog.lightbox {
+  max-width: min(1160px, 94vw);
+  width: 100%;
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--stone-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--stone-card);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(20, 18, 16, 0.78);
+}
+
+.lightbox-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 92vh;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--stone-rule);
+}
+
+.lightbox-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lightbox-body {
+  background: var(--stone-recess);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.lightbox-body img {
+  max-height: 70vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--stone-rule);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.lightbox-nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tested at 1440, 1080x648, 768, 360)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .hero-grid {
+    grid-template-columns: minmax(240px, 0.37fr) minmax(0, 0.63fr);
+    gap: 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.95rem, 3.2vw, 2.65rem);
+  }
+
+  .turntable-viewport {
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .breakdown-grid,
+  .macro-grid,
+  .swatch-selector,
+  .vesper-layout,
+  .silo-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .turntable-viewport {
+    max-height: none;
+  }
+
+  .pipeline-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .brand-role {
+    display: none;
+  }
+
+  .pipeline-stages {
+    grid-template-columns: 1fr;
+  }
+
+  .turntable-bar {
+    padding: 10px 12px;
+  }
+
+  .orbit-controls {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .spec-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .spec-row dd {
+    text-align: left;
+  }
+}
+
+/* Reduced motion: go straight to results, no animations or smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Give the model a clear silhouette on narrow screens. */
+@media (max-width: 600px) {
+  .turntable-viewport { display:flex; flex-direction:column; aspect-ratio:auto; }
+  .turntable-viewport img { height:auto; aspect-ratio:3/2; }
+  .stage-hud-top { position:static; order:-1; padding:6px 8px; gap:4px; }
+  .stage-readout, .stage-expand { padding:5px 8px; font-size:12px; white-space:nowrap; }
+  .stage-expand { min-height:40px; }
+  .stage-drag-hint { right:5px; bottom:5px; }
+}
+
+@media (max-width:600px) {
+  .hero-placard { display:contents; }
+  .hero-wall-label { order:2; }
+  .hero-actions { gap:8px; }
+  .hero-actions a { padding-inline:12px; font-size:14px; }
+}
+@media (max-width: 460px) {
+  #kestrel-pass-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:4px; }
+  #kestrel-pass-group .pass-btn { min-height:42px; padding-inline:10px; }
+}

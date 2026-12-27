@@ -50,7 +50,7 @@ window.PORTFOLIO_CONTENT = {
   heroGame: {
     title: "FROSTLINE",
     subtitle:
-      "Relight five glacier relay towers across an arctic fjord. Built with fixed 60 Hz physics, verlet cloth, thermal updrafts, and a live autopilot running the real controller.",
+      "Relight five relay towers across a frozen fjord. I built the movement, collision and autopilot in this solo JavaScript and Canvas prototype.",
     demoCaption: "Live engine autopilot driving the playable Frostline controller",
     controlsSummary: "A / D or Arrows to move · Space to jump · Shift to dash · Touch pad supported",
     presets: [
@@ -341,7 +341,7 @@ void insertBody(uint32_t id, float x, float y, float invCell) {
   cv: {
     headline: "Gameplay & Systems Programmer (Sample Profile)",
     summary:
-      "Illustrative sample CV demonstrating how to present playable prototypes, interactive systems studies, and core technical competencies cleanly without inflated claims. Replace these sample entries in js/content.js with your own projects and work history.",
+      "Gameplay programmer focused on movement, collision and AI. I built Frostline and two interactive studies to make simulation behavior visible and tunable.",
     experience: [
       {
         scope: "Playable Prototype",
@@ -389,16 +389,16 @@ void insertBody(uint32_t id, float x, float y, float invCell) {
       },
       {
         group: "Reference Engine Ecosystems",
-        items: "C++, C#, Godot 4, Unreal Engine gameplay patterns (customize with your own stack)"
+        items: "C++, C#, Godot 4, Unreal Engine gameplay patterns"
       }
     ],
     education: [
       {
-        scope: "Template Placeholder",
-        degree: "Add your degree, self-taught track, or game-dev coursework in js/content.js",
-        school: "Illustrative Sample Entry — No Fictional Institution Claimed"
+        scope: "Independent study",
+        degree: "Game physics and steering behaviors",
+        school: "Practice through browser prototypes"
       }
     ],
-    languages: "English, Norwegian (Sample Placeholder)"
+    languages: "English, Norwegian"
   }
 };

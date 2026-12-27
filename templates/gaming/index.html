@@ -47,7 +47,7 @@
     <!-- Opening Playable Title Screen -->
     <section class="hero-stage" id="stage" aria-label="Frostline playable atmospheric game scene">
       <canvas
-        id="frostline-canvas"
+        id="frostline-canvas" tabindex="-1"
         class="stage-canvas"
         aria-label="Live canvas rendering Frostline, an atmospheric arctic traversal game where a courier ignites amber relay beacons across midnight ice cliffs"
       ></canvas>
@@ -61,7 +61,7 @@
             <span class="dev-role" id="hero-dev-role">Gameplay &amp; Systems Programmer</span>
           </p>
           <p class="game-subtitle" id="hero-game-subtitle">
-            Relight five glacier relay towers across an arctic fjord. Built with fixed 60 Hz physics, verlet cloth, thermal updrafts, and a live autopilot running the real controller.
+            Relight five relay towers across a frozen fjord. I built the movement, collision and autopilot in this solo JavaScript and Canvas prototype.
           </p>
 
           <div class="stage-actions">
@@ -102,8 +102,8 @@
       <!-- Active Play Mode HUD & Touch Controls -->
       <div class="play-hud" id="play-hud" aria-label="Active gameplay controls">
         <div class="play-hud-top">
-          <div class="hud-stats tabular" aria-live="polite">
-            <span class="hud-stat-amber" id="hud-beacons">RELAYS 0/5</span>
+          <div class="hud-stats tabular">
+            <span class="hud-stat-amber" id="hud-beacons" aria-live="polite">RELAYS 0/5</span>
             <span id="hud-timer">00:00.0</span>
           </div>
 

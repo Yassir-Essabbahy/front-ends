@@ -43,7 +43,7 @@ for(const cat of ['All',...studio.map(t=>t.category),...starterChoices]){
   const label=cat==='All'?'All templates':cat;
   categories.add(new Option(label,cat));
   if(starterChoices.includes(cat)){
-    starterFilter.add(new Option(label,cat));
+    starterFilter.add(new Option(cat==='Starters'?'All starters':label,cat));
     continue;
   }
   const button=document.createElement('button');
@@ -52,7 +52,7 @@ for(const cat of ['All',...studio.map(t=>t.category),...starterChoices]){
   button.onclick=()=>{category=cat;refresh()};
   $('#filters').append(button);
 }
-starterFilter.prepend(new Option('Starters?',''));
+starterFilter.prepend(new Option('Starters',''));
 starterFilter.options[0].disabled=true;
 $('#filters').append(starterFilter);
 starterFilter.onchange=()=>{category=starterFilter.value;refresh()};

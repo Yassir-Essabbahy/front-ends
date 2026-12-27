@@ -35,3 +35,12 @@ Read the [research](docs/research.md) and [design decisions](DESIGN.md). Referen
 
     npx skills add Leonxlnx/taste-skill --skill design-taste-frontend -a codex -y
     npx impeccable install --providers=codex --project -y
+
+## Verification and client handoff
+
+- [Independent browser QA and screenshots](docs/qa.md) and [recruiter assessment with initial and revised scores](docs/recruiter.md).
+- Gaming uses profile and game settings in js/content.js. Update the scene controls in js/game.js only when changing gameplay.
+- 3D uses persona, heroPiece, materialsBoard, secondaryPieces and pipeline. Keep the angle sequence consistent across all four passes. Check captions and the static fallback in index.html after changing a model.
+- Design uses profile, project data and cv in content.js. Education stays hidden until entries are supplied. Keep section IDs consistent with the CV study links.
+- Writer computes reading time from the sample body. Keep sample IDs stable for links from the CV. Update websiteDisplay and email in profile.
+- Print CVs from the final hosted URLs to preserve relative links in PDFs. Check links on another device before sending. Contact actions launch the visitor’s email application or copy a draft. No form submissions are stored.

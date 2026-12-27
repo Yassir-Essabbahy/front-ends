@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThePortfolio.cv — Portfolio templates</title>
+  <link rel="stylesheet" href="gallery/font.css">
+  <link rel="stylesheet" href="gallery/style.css">
+  <script defer src="gallery/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="./index.html" aria-label="ThePortfolio.cv home">
+    <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="#643af5" d="M2 9 18 1l16 8-16 8zM2 18l6-3 10 5 10-5 6 3-16 8zM2 27l6-3 10 5 10-5 6 3-16 8z"/></svg>ThePortfolio.cv
+  </a>
+  <button id="help" data-icon="book">How to use</button>
+  <button id="saved" data-icon="heart" aria-pressed="false">Saved <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+  <h1>Portfolio templates</h1>
+  <div class="tools">
+    <select id="categories" aria-label="Filter templates"></select>
+    <div id="filters" role="group" aria-label="Filter templates"></div>
+    <div class="views" role="group" aria-label="Display">
+      <button data-icon="grid" aria-label="Grid view" aria-pressed="true"></button>
+      <button data-icon="list" aria-label="List view" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div id="collection"></div>
+  <div id="empty" hidden><h2>No saved templates here</h2><p>Choose the heart beside a template to save it on this device.</p><button class="primary">Browse all templates</button></div>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog"><button data-icon="close" aria-label="Close instructions"></button></form>
+  <h2 id="guide-title">How to use ThePortfolio.cv</h2>
+  <ol>
+    <li><b>Explore a portfolio</b><p>Select a preview to try the site. Use the arrows to compare templates or press Esc to go back.</p></li>
+    <li><b>Download the ZIP</b><p>Choose the download icon, extract the folder and open index.html in your browser.</p></li>
+    <li><b>Make it yours</b><p>Edit content.js for studio portfolios (inside js for gaming) or index.html for starters. Replace the sample work and contact details. Each download includes a README.</p></li>
+  </ol>
+</dialog>
+<dialog id="viewer" aria-label="Template preview">
+  <div class="bar">
+    <button id="back" data-icon="back" aria-label="Back to gallery"><span>Back</span></button>
+    <div class="pager"><button data-icon="prev" aria-label="Previous template"></button><div class="position" aria-live="polite"><b id="current"></b><small id="progress"></small></div><button data-icon="next" aria-label="Next template"></button></div>
+    <a id="download" class="primary" data-icon="download" download aria-label="Download template"><span>Download</span></a>
+  </div>
+  <div id="stage"></div>
+</dialog>
+</body>
+</html>

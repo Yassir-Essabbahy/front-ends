@@ -1,0 +1,9 @@
+.agents/
+.codex/
+.taste-skill/
+.impeccable/
+__pycache__/
+dist/
+node_modules/
+.DS_Store
+Thumbs.db

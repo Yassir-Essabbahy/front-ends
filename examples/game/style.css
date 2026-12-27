@@ -17,3 +17,30 @@ h1{font-size:15vw}
 output{display:none}
 .actions{gap:7px}.actions button{width:42px;height:42px}
 }
+.poster{position:relative}
+#play,#resume{position:absolute;left:50%;transform:translateX(-50%);bottom:8%;background:var(--accent);color:var(--paper);padding:14px 24px;border-radius:32px;font-size:17px;font-weight:700;white-space:nowrap;box-shadow:0 4px 22px #0005}
+#play:hover,#resume:hover{background:#ffd28a}
+#game{padding:0;width:min(1120px,96vw);max-width:none;max-height:98dvh}
+#game[open]{display:flex;flex-direction:column}
+.bar,.pad{display:flex;align-items:center;gap:8px;padding:12px}
+#game button:not(#resume){background:#212d40;font-size:15px;border-radius:10px;padding:12px 15px}
+#score{margin-right:auto;color:var(--accent)}
+.screen{position:relative;min-height:0;flex:1 1 auto}
+canvas{display:block;width:100%;height:min(58dvh,540px);outline:none}
+#resume{top:50%;bottom:auto;transform:translate(-50%,-50%)}
+.keys{text-align:center;padding:14px;font-size:14px;color:var(--muted)}
+.pad{display:none}
+@media(pointer:coarse),(max-width:850px){
+ .pad{display:flex;touch-action:none;user-select:none}
+ #game .pad button[data-key]{touch-action:none;font-size:17px;font-weight:700;min-height:50px;min-width:50px}
+ [data-key=dash]{margin-left:auto}
+ #game .pad button:active{background:var(--accent);color:var(--paper)}
+ .keys{display:none}
+ canvas{height:min(calc(96dvh - 145px),520px)}
+ .bar{gap:4px;padding:9px 6px}
+ #game .bar button:not(#resume){font-size:13px;padding:13px 7px}
+ #score{font-size:12px}
+ #game{width:100vw;border-radius:0}
+}
+@media(min-width:701px){#play{left:26px;top:24px;bottom:auto;transform:none}}
+@media(max-width:350px){#game .bar button:not(#resume){padding-inline:5px;font-size:12px}}

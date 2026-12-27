@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="../assets/page.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="play.js"></script>
 </head>
 <body id="top">
 <header>
@@ -22,10 +24,11 @@
  <p>I’m Soren, a gameplay programmer in Bergen. I build small games with a focus on movement and feel.</p>
 </section>
 <section id="work" data-gallery>
- <div aria-live="polite">
+ <div class="poster" aria-live="polite">
   <figure><img src="../assets/shot116.webp" alt="A courier lights an amber relay above an icy fjord"></figure>
   <figure hidden><img src="../assets/shot268.webp" alt="The courier jumps the gap between two cliffs"></figure>
   <figure hidden><img src="../assets/shot420.webp" alt="A golden beacon lights the next stretch of the path"></figure>
+  <button id="play" aria-haspopup="dialog">▶ &nbsp; Play Frostline</button>
  </div>
  <div class="row"><h2>Frostline</h2><div class="actions"><button data-step="-1" aria-label="Previous image"><svg style="transform:rotate(180deg)" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button data-step="1" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><output>1 / 3</output></div></div>
  <p>A solo platformer about restoring five lights across a frozen fjord. I made the controls, collision system and night landscape in JavaScript and Canvas.</p>
@@ -39,6 +42,22 @@
   <h2 id="hello">Get in touch</h2><p>Have a prototype that needs a better jump, camera or movement system? Tell me what you’re building.</p>
   <a href="mailto:soren.voss@example.com">soren.voss@example.com</a>
   <small>This sample address does not receive mail.</small>
+</dialog>
+<dialog id="game" aria-label="Frostline game">
+ <div class="bar">
+  <strong id="score" aria-live="polite">Relays 0/5</strong>
+  <button id="pause">Pause</button><button id="restart">Restart</button>
+  <button id="sound" aria-pressed="false">Sound off</button><button id="exit">Exit</button>
+ </div>
+ <div class="screen">
+  <canvas tabindex="-1" aria-label="Light all five relays. Move with A and D or arrow keys, jump with Space and dash with Shift."></canvas>
+  <button id="resume" hidden>Resume</button>
+ </div>
+ <div class="pad">
+  <button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button>
+  <button data-key="dash">Dash</button><button data-key="jump">Jump</button>
+ </div>
+ <div class="keys">Light all five relays · A / D to move · Space to jump · Shift to dash · P to pause</div>
 </dialog>
 </body>
 </html>

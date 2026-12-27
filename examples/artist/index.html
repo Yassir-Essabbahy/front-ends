@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="../assets/page.js"></script>
+<script defer src="viewer.js"></script>
 </head>
 <body id="top">
 <header>
@@ -24,8 +25,18 @@
   <p>I’m Maren. I model everyday objects and study how light moves across their surfaces.</p>
   <div class="actions"><button data-step="-1" aria-label="Previous image"><svg style="transform:rotate(180deg)" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button data-step="1" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><output>1 / 3</output></div>
  </div>
- <div aria-live="polite">
-  <figure ><img src="../assets/hero-beauty.webp" alt="Red lacquered desktop speaker with a brass dial"><figcaption><strong>Kestrel</strong><span>Speaker · Lacquer and brass</span></figcaption></figure>
+ <div class="pieces">
+  <figure id="speaker"><div class="stage"><img draggable="false" src="../assets/hero-beauty.webp" alt="Red lacquered desktop speaker with a brass dial"><span>Drag to rotate ↔</span></div>
+   <div class="settings">
+    <div class="passes" role="group" aria-label="Render style">
+     <button data-pass="beauty" aria-pressed="true">Beauty</button>
+     <button data-pass="material" aria-pressed="false">Material</button>
+     <button data-pass="clay" aria-pressed="false">Clay</button>
+     <button data-pass="wire" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="orbit"><button id="spin">▷ Spin</button><input type="range" aria-label="Rotate speaker" min="0" max="23" value="0"><span id="angle">0°</span></div>
+   </div>
+   <figcaption><strong>Kestrel</strong><span>Speaker · Lacquer and brass</span></figcaption></figure>
   <figure hidden><img src="../assets/vesper.webp" alt="Optical rangefinder with a dark metal case"><figcaption><strong>Vesper</strong><span>Rangefinder · Glass and metal</span></figcaption></figure>
   <figure hidden><img src="../assets/silo.webp" alt="A fluted ceramic vessel on a stone plinth"><figcaption><strong>Silo</strong><span>Vessel · Unglazed stoneware</span></figcaption></figure>
  </div>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soren Voss — Gameplay &amp; Systems Programmer | Frostline</title>
+  <meta name="description" content="Sample game developer portfolio for Soren Voss featuring Frostline, a playable atmospheric traversal prototype, interactive systems concept labs, and a printable HTML CV.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top">
+        <span class="brand-name" id="brand-name">Soren Voss</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#controls-lab">Controls</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#credits">Credits</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cv" href="cv.html">CV / Print</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Opening Playable Title Screen -->
+    <section class="hero-stage" id="stage" aria-label="Frostline playable atmospheric game scene">
+      <canvas
+        id="frostline-canvas"
+        class="stage-canvas"
+        aria-label="Live canvas rendering Frostline, an atmospheric arctic traversal game where a courier ignites amber relay beacons across midnight ice cliffs"
+      ></canvas>
+      <div class="stage-scrim" aria-hidden="true"></div>
+
+      <div class="container stage-title-layer">
+        <div class="hero-identity">
+          <h1 class="game-title" id="hero-game-title">FROSTLINE</h1>
+          <p class="dev-byline">
+            <span class="dev-name" id="hero-dev-name">Soren Voss</span>
+            <span class="dev-role" id="hero-dev-role">Gameplay &amp; Systems Programmer</span>
+          </p>
+          <p class="game-subtitle" id="hero-game-subtitle">
+            Relight five glacier relay towers across an arctic fjord. Built with fixed 60 Hz physics, verlet cloth, thermal updrafts, and a live autopilot running the real controller.
+          </p>
+
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary" id="btn-play">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <span>Play Frostline</span>
+            </button>
+
+            <button type="button" class="btn btn-control" id="btn-toggle-demo" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="8" y1="5" x2="8" y2="19"/>
+                <line x1="16" y1="5" x2="16" y2="19"/>
+              </svg>
+              <span>Pause Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-footer-bar">
+          <div class="control-legend" aria-label="Game controls">
+            <span class="key-pair"><kbd>A</kbd><kbd>D</kbd> Move</span>
+            <span class="key-pair"><kbd>Space</kbd> Jump</span>
+            <span class="key-pair"><kbd>Shift</kbd> Dash</span>
+            <span class="key-pair"><kbd>P</kbd> Pause</span>
+            <span class="key-pair">Touch Pad Ready</span>
+          </div>
+
+          <div class="stage-telemetry tabular" aria-live="off">
+            <span><span class="status-dot" id="stage-status-dot"></span><span id="stage-mode-text">AUTO DEMO LIVE</span></span>
+            <span id="stage-beacons-text">RELAYS 0/5</span>
+            <span id="stage-fps-text">60 FPS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Play Mode HUD & Touch Controls -->
+      <div class="play-hud" id="play-hud" aria-label="Active gameplay controls">
+        <div class="play-hud-top">
+          <div class="hud-stats tabular" aria-live="polite">
+            <span class="hud-stat-amber" id="hud-beacons">RELAYS 0/5</span>
+            <span id="hud-timer">00:00.0</span>
+          </div>
+
+          <div class="hud-controls">
+            <button type="button" class="hud-btn" id="hud-pause-btn" aria-pressed="false">Pause [P]</button>
+            <button type="button" class="hud-btn" id="hud-reset-btn">Reset [R]</button>
+            <button type="button" class="hud-btn" id="hud-audio-btn" aria-pressed="false">Sound: Off</button>
+            <button type="button" class="hud-btn" id="hud-touch-btn" aria-pressed="false">Touch Pad</button>
+            <button type="button" class="hud-btn" id="hud-exit-btn">Exit [Esc]</button>
+          </div>
+        </div>
+
+        <div class="complete-banner" id="complete-banner" hidden role="status" aria-live="polite">
+          <h2>All 5 Relays Ignited</h2>
+          <p id="complete-time">Summit relays restored in 00:00.0</p>
+          <div class="complete-actions">
+            <button type="button" class="btn btn-primary" id="btn-play-again">Play Again</button>
+            <button type="button" class="btn btn-control" id="btn-back-title">Return to Title</button>
+          </div>
+        </div>
+
+        <div class="touch-pad" aria-label="On-screen touch controls">
+          <div class="touch-cluster">
+            <button type="button" class="touch-btn" data-touch-control="left" aria-label="Move Left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button type="button" class="touch-btn" data-touch-control="right" aria-label="Move Right">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="touch-cluster">
+            <button type="button" class="touch-btn touch-btn-amber" data-touch-control="dash" aria-label="Thermal Dash">DASH</button>
+            <button type="button" class="touch-btn" data-touch-control="jump" aria-label="Jump">JUMP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Project Selector & Technical Breakdowns -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="projects-heading">Selected Projects &amp; Technical Breakdowns</h2>
+          <p class="section-lead">
+            Select Frostline (playable above) or either interactive concept study to inspect the live engineering lab, scope, and implementation tradeoffs.
+          </p>
+        </div>
+
+        <div class="project-selector" id="project-selector" role="tablist" aria-label="Project selector"></div>
+
+        <div id="breakdown-panel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- Live Control Feel & Determinism Telemetry Band -->
+    <section class="section telemetry-band" id="controls-lab" aria-labelledby="controls-heading">
+      <div class="container telemetry-layout">
+        <div class="telemetry-copy">
+          <h2 class="section-title" id="controls-heading">Controls, Feel &amp; Input Parity</h2>
+          <p style="margin-top:1.1rem;">
+            Frostline runs on a single normalized input bus shared by keyboard, pointer-captured multi-touch pads, and the title-screen autopilot. Physics updates step at a fixed 60 Hz (16.67 ms) with a 50 ms frame-delta clamp so movement stays consistent across display refresh rates.
+          </p>
+          <p>
+            Use the jump-arc tuner in the Frostline breakdown above to alter gravity, coyote time, or dash speed, then jump straight back into play to feel the change.
+          </p>
+          <div class="telemetry-actions">
+            <button type="button" class="btn btn-primary" id="btn-play-from-lab">Play With Current Tuning</button>
+            <a class="btn btn-control" href="cv.html">Open Printable CV</a>
+          </div>
+        </div>
+
+        <div class="telemetry-board" aria-label="Live Frostline engine state telemetry">
+          <div class="telemetry-board-head">
+            <span>LIVE ENGINE TELEMETRY (FROSTLINE)</span>
+            <span class="tabular" id="tel-mode" style="color:var(--accent-amber);">AUTOPILOT</span>
+          </div>
+          <div class="telemetry-grid tabular">
+            <div class="telemetry-cell">
+              <span class="telemetry-key">LOCOMOTION</span>
+              <span class="telemetry-value is-ice" id="tel-state">GROUNDED</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-key">VELOCITY</span>
+              <span class="telemetry-value" id="tel-vel">0, 0 px/s</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-key">COYOTE WINDOW</span>
+              <span class="telemetry-value" id="tel-coyote">110 ms</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-key">JUMP BUFFER</span>
+              <span class="telemetry-value" id="tel-buffer">0 ms</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-key">THERMAL DASH</span>
+              <span class="telemetry-value is-amber" id="tel-dash">READY</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-key">FIXED STEP</span>
+              <span class="telemetry-value">16.67 ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Tooling -->
+    <section class="section" id="tools" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="tools-heading">Workflow Tooling &amp; Diagnostics</h2>
+          <p class="section-lead">
+            Illustrative tooling concepts documenting single-purpose collision geometry and fixed-step replay workflows.
+          </p>
+        </div>
+
+        <div class="tools-stack" id="tools-stack"></div>
+      </div>
+    </section>
+
+    <!-- Selected Credits / Ludography -->
+    <section class="section" id="credits" aria-labelledby="credits-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="credits-heading">Portfolio Index &amp; Scope</h2>
+          <p class="section-lead">
+            Clear breakdown separating the live playable Frostline prototype from interactive concept studies and tooling schematics.
+          </p>
+        </div>
+
+        <div class="credits-wrap">
+          <table class="credits-table">
+            <thead>
+              <tr>
+                <th scope="col">Scope</th>
+                <th scope="col">Title</th>
+                <th scope="col">Context</th>
+                <th scope="col">Focus</th>
+                <th scope="col">Stack / Pattern</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="credits-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Focus -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container about-layout">
+        <div>
+          <h2 class="section-title" id="about-heading">Approach &amp; Focus</h2>
+          <div class="about-prose" id="about-prose" style="margin-top:1.15rem;"></div>
+        </div>
+
+        <div class="focus-columns" id="focus-columns"></div>
+      </div>
+    </section>
+
+    <!-- Direct Contact -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title" id="contact-heading">Direct Contact</h2>
+          <a class="contact-email" id="contact-email-link" href="mailto:soren.voss@example.com">
+            soren.voss@example.com
+          </a>
+          <p class="contact-availability" id="contact-availability">
+            Open to Gameplay &amp; Systems roles (Sample Profile) · Bergen, Norway
+          </p>
+        </div>
+
+        <div>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy-email">Copy Email</button>
+            <a class="btn btn-control" href="cv.html">Printable HTML CV</a>
+            <a class="btn btn-control" href="#top">Back to Frostline ↑</a>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="sample-disclosure" id="sample-disclosure">
+        Illustrative sample portfolio for ThePortfolio.cv. Soren Voss, all concept studies, sample CV entries, and example.com contact addresses are fictional. Frostline and the interactive labs run live in this browser.
+      </p>
+      <p class="license-note">
+        Fonts: Barlow Condensed, Barlow &amp; JetBrains Mono (<a href="assets/fonts/OFL.txt">SIL OFL 1.1</a>)
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

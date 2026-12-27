@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio examples — ThePortfolio.cv</title>
+<link rel="stylesheet" href="assets/public.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--paper:#f7f6f2;--ink:#171a22;--muted:#5b6169;--line:#d3d5d9;--accent:#2857ce}
+header{border-bottom:1px solid var(--line)}
+h1{font-size:clamp(44px,6vw,96px);font-weight:600;margin:8vh 0 20px}
+p{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:48px 0 10vh}
+.grid img{border-radius:12px;aspect-ratio:1.6;transition:transform .25s}
+.grid a:hover img{transform:translateY(-4px)}
+.grid strong{font-size:clamp(20px,1.8vw,32px);letter-spacing:-.04em}
+.row{margin-top:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:32px}header a:last-child{font-size:14px}}
+</style>
+</head>
+<body>
+<header><a class="identity" href="https://www.theportfolio.cv/">theportfolio.cv</a><a href="https://www.theportfolio.cv/start">Get a portfolio ↗</a></header>
+<main>
+<h1>Portfolio examples</h1>
+<p>Explore three ways to introduce yourself and show your work.</p>
+<div class="grid">
+<a href="game/"><img src="assets/game.webp" alt="Frostline game at night"><div class="row"><strong>Game developer</strong>↗</div><p>Soren Voss</p></a>
+<a href="artist/"><img src="assets/artist.webp" alt="Red speaker rendered in Blender"><div class="row"><strong>3D artist</strong>↗</div><p>Maren Solberg</p></a>
+<a href="designer/"><img src="assets/designer.webp" alt="Poster design and rail planner"><div class="row"><strong>Graphic &amp; UI designer</strong>↗</div><p>Lina Koster</p></a>
+</div>
+</main>
+<footer><span>All three profiles are fictional examples.</span><a href="https://www.theportfolio.cv/">ThePortfolio.cv ↗</a></footer>
+</body></html>

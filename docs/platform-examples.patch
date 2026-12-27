@@ -1,0 +1,36 @@
+--- a/src/components/collection/PortfolioGallery.astro
++++ b/src/components/collection/PortfolioGallery.astro
+@@ -8,6 +8,12 @@
+ }
+ 
+ const { category, templates } = Astro.props;
++const examples = [
++  { category: '3d-gaming', path: 'game', name: 'Soren Voss', role: 'Game developer' },
++  { category: '3d-gaming', path: 'artist', name: 'Maren Solberg', role: '3D artist' },
++  { category: 'designers', path: 'designer', name: 'Lina Koster', role: 'Graphic & UI designer' },
++].filter((item) => item.category === category.id);
++const exampleHost = 'https://theportfolio-examples.vercel.app';
+ ---
+ 
+ <section class="studio-container pb-16 md:pb-24">
+@@ -75,4 +81,20 @@
+       <span aria-hidden="true">→</span>
+     </a>
+   </div>
++  {examples.length > 0 && (
++    <section aria-label="Portfolio examples" class="mt-12">
++      <h2 class="font-display text-3xl font-semibold mb-6">Portfolio examples</h2>
++      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
++        {examples.map((example) => (
++          <a href={`${exampleHost}/${example.path}/`} class="block bg-[#F7F7F4] text-[#071526] hover:text-[#174568]">
++            <img src={`${exampleHost}/assets/${example.path}.webp`} alt="" loading="lazy" width="1200" height="750" class="w-full aspect-[16/10] object-cover" />
++            <div class="px-6 py-5 flex items-center justify-between gap-4">
++              <div><h3 class="font-display font-semibold text-xl">{example.role}</h3><p class="text-sm">{example.name} · Fictional example</p></div>
++              <span>View portfolio →</span>
++            </div>
++          </a>
++        ))}
++      </div>
++    </section>
++  )}
+ </section>

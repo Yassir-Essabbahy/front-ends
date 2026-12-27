@@ -1,0 +1,30 @@
+@import url("../assets/font.css");
+:root{--ink:#261f18;--paper:#f6f3ed;--muted:#5a544e;--line:#c7bfb4;--accent:#bc361c}
+body{font-family:"Familjen Grotesk",sans-serif;font-size:18px}
+body>header,main,footer{width:min(92%,1500px)}
+header{border-bottom:1px solid var(--line)}
+.identity{font-size:26px}
+.exhibition,.detail{display:grid;grid-template-columns:34% 62%;gap:4%;padding-block:52px;align-items:center}
+h1{font-size:clamp(55px,6.2vw,100px);line-height:.97;font-weight:500;margin:22px 0 28px}
+em{color:var(--accent);font:italic .87em Georgia;margin-left:.16em}
+.intro p{max-width:32ch}
+.actions{margin-top:36px}
+output{margin-left:12px}
+figure img{aspect-ratio:1.23}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;gap:6px;flex-wrap:wrap}
+figcaption strong{font-size:25px;letter-spacing:-.04em}
+figcaption span{color:var(--muted)}
+.detail{grid-template-columns:48% 45%;gap:7%;border-top:1px solid var(--line)}
+.detail p{margin-top:22px}
+.about{margin-top:10px}
+@media(max-width:850px){
+.exhibition,.detail{grid-template-columns:1fr;gap:22px;padding-block:32px}
+.intro{display:contents}
+.intro p:first-child{display:none}
+h1{font-size:clamp(45px,12vw,75px);margin:0}
+.intro p{max-width:44ch}.actions{order:2;margin-top:0}
+.identity{font-size:19px}
+figure img{aspect-ratio:1.34}
+figcaption span{font-size:14px}
+}
+@media(max-width:380px){nav{gap:9px}.contact{padding:8px 10px}}
